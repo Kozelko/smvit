@@ -24,9 +24,9 @@
 
 | Súbor / Priečinok | Typ | Popis |
 |---|---|---|
-| [`index.html`](./index.html) | Webový showcase | Kompletná interaktívna prezentácia s Three.js 3D prehliadačom figúrky, interaktívnym zvukovým simulátorom, technickým nákresom a kusovníkom. |
-| [`3d_models/`](./3d_models/) | 3D modely (STL / FBX) | Modely pripravené na 3D tlač: `grimmjow_140mm_ready.stl` (spojený meč a záštita pri páse, mierka 140 mm) a pôvodné zdrojové súbory. |
-| [`firmware/`](./firmware/) | Arduino C++ | Firmvér `otaku_planter.ino` s 16-násobným kruhovým priemerovaním, hysteréziou pre ochranu pred kmitaním stavov a UART ovládaním audio modulu. |
+| [`index.html`](./index.html) | Webový showcase | Kompletná interaktívna prezentácia s Three.js GLB/STL prehliadačom, SVG schémou zapojenia, interaktívnym ADC/FSM simulátorom a kusovníkom. |
+| [`3d_models/`](./3d_models/) | 3D modely (STL / FBX) | Manifold-opravené watertight STL súbory: `anime_planter_assembly.stl` (125×200×170 mm), `planter_dual_chamber.stl` (Ø 78 mm kvetináč + 30 mm suchá komora) a `grimmjow_140mm_ready.stl` (140 mm figúrka). |
+| [`firmware/`](./firmware/) | Arduino C++ & Testy | Firmvér [`otaku_planter.ino`](./firmware/otaku_planter/otaku_planter.ino), C++ host unit testy FSM ([`test_otaku_fsm.cpp`](./firmware/tests/test_otaku_fsm.cpp)) a SD karta audio návestia ([`firmware/sdcard/`](./firmware/sdcard/README.md)). |
 | [`EA_ST004_AutoLogin.eaps`](./EA_ST004_AutoLogin.eaps) | Enterprise Architect | Konfiguračné pripojenie na centrálny Enterprise Architect model (UML Use Case, Component a State Machine diagramy). |
 | [`OtakuPlanter.qea`](./OtakuPlanter.qea) | Enterprise Architect | Lokálny SQLite model systémovej architektúry projektu. |
 | [`OtakuPlanter_Pitch_Presentation.pptx`](./OtakuPlanter_Pitch_Presentation.pptx) | Prezentácia | 6-slajdový Pitch Deck projektu (Problém, Riešenie, Hodnota, Hardvér, Tím). |
@@ -88,3 +88,17 @@ Všetky komponenty boli vybrané s ohľadom na okamžitú dostupnosť u slovensk
 7. **Sada metalických rezistorov (30 hodnôt vrátane 1 kΩ a 220 Ω)** — 2,90 €
 
 **Celkový rozpočet hardvéru: 16,20 € s DPH.**
+
+---
+
+## 🧪 Lokálne overenie a simulácia (bez hardvéru)
+
+1. **C++ FSM unit testy firmvéru** (`otaku_planter.ino` pod Arduino mock hlavičkami):
+   ```bash
+   g++ -std=c++17 -Wall -Wextra -Ifirmware/tests/mocks firmware/tests/test_otaku_fsm.cpp -o /tmp/test_otaku_fsm && /tmp/test_otaku_fsm
+   ```
+2. **Lokálne spustenie webového 3D STL + FSM simulátora:**
+   ```bash
+   python3 -m http.server 8000
+   # Otvoriť http://localhost:8000/
+   ```

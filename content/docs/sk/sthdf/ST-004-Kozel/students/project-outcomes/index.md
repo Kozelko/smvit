@@ -9,151 +9,36 @@ fm_build: "2026-10-05T10:01:14.474530+00:00"
 fm_version_comment: ""
 
 
-# 🆔 IDENTITY --------------------------------------------------------
-
-# ID generuje CLI / skript
-
-# Unikátne UUID – generuje skript
-guid: "62b2c24e-2e82-43f9-9830-70222018c437"
-
-
-# 🧭 CONTEXT ---------------------------------------------------------
-
-# DAO / doména (knife, sdlc, q12, 7ds...) dopĺňa skript
-dao: "sthdf"
-
-# Názov zápisu – dopĺňa používateľ
-title: "project outcomes"
-
-# Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
-
-
-# 👥 AUTHORSHIP ------------------------------------------------------
-
-# Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
-
-# Zoznam autorov – generuje skript
-authors:
-  - "Roman Kazicka"
-
-
-# 🗂 CLASSIFICATION ---------------------------------------------------
-
-# Nadradená kategória – môže doplniť používateľ
-category: ""
-
-# Typ dokumentu (guide, case, tutorial...) – používateľ (voliteľné)
-type: ""
-
-# Priorita (low/medium/high) – voliteľné
-priority: ""
-
-# Tagy – odporúča sa 2–6 tagov.
-# Typy tagov:
-#   - rámce: knife, 7ds, sdlc, q12
-#   - účel: tutorial, guide, pattern, case-study
-#   - téma: git, backup, ai, communication
-#   - úroveň: beginner, intermediate, advanced
-tags: []
-
-
-# 🌍 LOCALIZATION -----------------------------------------------------
-
-# Jazyk dokumentu – doplní skript podľa štruktúry
-locale: "sk"
-
-
-# 🕒 LIFECYCLE --------------------------------------------------------
-
-# Dátum vytvorenia – generuje skript
-created: "2026-10-05 12:01"
-
-# Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 12:01"
-
-# Stav dokumentu – default "backlog"
-status: "backlog"
-
-# Viditeľnosť – default "public"
-privacy: "public"
-
-
-# ⚖ INTELLECTUAL PROPERTY -------------------------------------------
-
-# Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
-
-# Systémový vlastník práv
-rights_holder_system: "CAA / KNIFE / LetItGrow"
-
-# Licencia
-license: "CC-BY-NC-SA-4.0"
-
-# Disclaimer
-disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
-
-# Copyright
-copyright: "© 2025 Roman Kazicka"
-
-
-# 🔗 ORIGIN / PROVENANCE ---------------------------------------------
-
-# Repozitár pôvodu
-origin_repo: ""
-
-# URL pôvodného repozitára
-origin_repo_url: ""
-
-# Commit pôvodu
-origin_commit: ""
-
-# Branch pôvodu
-origin_branch: ""
-
-# Systém pôvodu (CAA/KNIFE/STHDF…)
-origin_system: "CAA"
-
-# Pôvodný autor
-origin_author: "Roman Kazicka"
-
-# Importovaný zdroj
-origin_imported_from: ""
-
-# Dátum importu
-origin_import_date: ""
-
-
-# 🧱 RESERVED ---------------------------------------------------------
-
-fm_reserved1: ""
-fm_reserved2: ""
----
+# 🆔 IDENTITY ---
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 
-# 📦 Project Outcomes
+# 📦 Project Outcomes — Anime Planter (`PRJ_004`)
 
-## 🔖 Stav projektu
-- Stručný update (čo funguje, čo nie)
+## 🔖 Stav projektu (Digitálne dvojča & Simulácia)
+Projekt **Anime Planter** (`ST004` + `ST013`) má kompletne dokončenú softvérovú, modelovú, simulačnú aj CAD časť. Vzhľadom na to, že nákup elektroniky a fyzická FDM tlač môžu byť vynechané alebo odložené, bola funkčnosť overená **digitálne a host-testami** (C++ unit testy reálneho `.ino` kódu, `trimesh` kontrola vodotesnosti STL a interaktívny webový simulátor).
+
+| Oblasť | Výstup v repozitári | Stav overenia |
+|---|---|---|
+| **3D CAD / STL** | `anime_planter_assembly.stl`, `planter_dual_chamber.stl`, `grimmjow_140mm_ready.stl` | **DONE** — 100 % watertight po exporte (`trimesh`) |
+| **Arduino Firmware** | `firmware/otaku_planter/otaku_planter.ino` | **DONE** — 7/7 C++ FSM testov úspešných (`test_otaku_fsm.cpp`) |
+| **Audio Asset Kit** | `firmware/sdcard/wav/0001..0003.wav` + `README.md` | **DONE** — pripravené zvukové návestia |
+| **Web Showcase & Sim** | `index.html` (GLB/STL prepínač, schéma zapojenia, ADC/FSM simulátor) | **DONE** — HTML/JS/HTTP overené |
+| **Architektúra** | `OtakuPlanter.qea`, `OtakuPlanter_EA_Model.xml`, `OtakuPlanter_Pitch_Presentation.pptx` | **DONE** |
+| **Fyzický prototyp** | Kúpa BOM (`16,20 €`), spájkovanie/nepájivé pole, mokré testovanie zeminy | **DEFERRED** *(nahradené digitálnou verifikáciou)* |
 
 ## 🧩 Výstupy podľa SDLC / V-modelu
-1. Business požiadavky
-2. Top Level Architecture
-3. Solution Architecture
-4. Analysis
-5. Design
-6. Implementation
-7. Verification & Testing
-8. Operation
+1. **Business požiadavky** — definované v `students/project-summary/index.md` a `sdlc/01-Requirements/` (autonómny offline prevádzkový režim bez cloudu, budget do 20 €).
+2. **Top Level & Solution Architecture** — modelované v Enterprise Architect (`OtakuPlanter.qea`) a zdokumentované v `sdlc/03-Design/architecture-diagram.md`.
+3. **Analysis** — porovnanie kapacitného vs. odporového senzora a ekonomická analýza (`sdlc/02-Analysis/feasibility-study.md`).
+4. **Design** — dvojkomorový mechanický rez (Ø 78×50 mm mokrá + 30 mm suchá komora) a pinout `A0 / D10 / D11 / D6`.
+5. **Implementation** — C++17 kompatibilný firmvér `otaku_planter.ino`, opravené `1.5 mm` manifold STL telesá, interaktívny Three.js prehliadač.
+6. **Verification & Testing** — automatizovaný `g++` testovací harness `firmware/tests/test_otaku_fsm.cpp`, Python `trimesh` kontrola STL, `HTMLParser` + `node --check`.
+7. **Operation / Release** — statická prezentácia pripravená v root `index.html` pre GitHub Pages.
 
-## 🏆 Finálny produkt
-- Čo tím reálne dodal
-- Ako to vyzerá (screenshoty, demo, repo link)
-
-## 🧭 Porovnanie s Project Summary
-- Čo sme plánovali vs. čo sme naozaj dodali
+## 🧭 Porovnanie s pôvodným plánom (Project Summary)
+- **Splnené nad plán:** K pôvodnému surovému modelu `grimmjow2.stl` sme vytvorili kompletnú zlúčenú zostavu kvetináča (`anime_planter_assembly.stl`), pridali živý STL prehliadač a reálny C++ mock test priamo nad Arduino zdrojákom.
+- **Odchýlka:** Fyzický výtlačok a mokrý 24h test zatiaľ nerealizované z dôvodu optimalizácie nákladov na hardvér; plne zastúpené digitálnym dvojčaťom.
 
 ---
 

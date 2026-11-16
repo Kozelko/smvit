@@ -9,133 +9,20 @@ fm_build: "2026-10-05T10:01:14.418134+00:00"
 fm_version_comment: ""
 
 
-# 🆔 IDENTITY --------------------------------------------------------
-
-# ID generuje CLI / skript
-
-# Unikátne UUID – generuje skript
-guid: "d637473a-926d-43c7-8c3a-7d1820e57491"
-
-
-# 🧭 CONTEXT ---------------------------------------------------------
-
-# DAO / doména (knife, sdlc, q12, 7ds...) dopĺňa skript
-dao: "sthdf"
-
-# Názov zápisu – dopĺňa používateľ
-title: "improvement log"
-
-# Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
-
-
-# 👥 AUTHORSHIP ------------------------------------------------------
-
-# Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
-
-# Zoznam autorov – generuje skript
-authors:
-  - "Roman Kazicka"
-
-
-# 🗂 CLASSIFICATION ---------------------------------------------------
-
-# Nadradená kategória – môže doplniť používateľ
-category: ""
-
-# Typ dokumentu (guide, case, tutorial...) – používateľ (voliteľné)
-type: ""
-
-# Priorita (low/medium/high) – voliteľné
-priority: ""
-
-# Tagy – odporúča sa 2–6 tagov.
-# Typy tagov:
-#   - rámce: knife, 7ds, sdlc, q12
-#   - účel: tutorial, guide, pattern, case-study
-#   - téma: git, backup, ai, communication
-#   - úroveň: beginner, intermediate, advanced
-tags: []
-
-
-# 🌍 LOCALIZATION -----------------------------------------------------
-
-# Jazyk dokumentu – doplní skript podľa štruktúry
-locale: "sk"
-
-
-# 🕒 LIFECYCLE --------------------------------------------------------
-
-# Dátum vytvorenia – generuje skript
-created: "2026-10-05 12:01"
-
-# Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 12:01"
-
-# Stav dokumentu – default "backlog"
-status: "backlog"
-
-# Viditeľnosť – default "public"
-privacy: "public"
-
-
-# ⚖ INTELLECTUAL PROPERTY -------------------------------------------
-
-# Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
-
-# Systémový vlastník práv
-rights_holder_system: "CAA / KNIFE / LetItGrow"
-
-# Licencia
-license: "CC-BY-NC-SA-4.0"
-
-# Disclaimer
-disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
-
-# Copyright
-copyright: "© 2025 Roman Kazicka"
-
-
-# 🔗 ORIGIN / PROVENANCE ---------------------------------------------
-
-# Repozitár pôvodu
-origin_repo: ""
-
-# URL pôvodného repozitára
-origin_repo_url: ""
-
-# Commit pôvodu
-origin_commit: ""
-
-# Branch pôvodu
-origin_branch: ""
-
-# Systém pôvodu (CAA/KNIFE/STHDF…)
-origin_system: "CAA"
-
-# Pôvodný autor
-origin_author: "Roman Kazicka"
-
-# Importovaný zdroj
-origin_imported_from: ""
-
-# Dátum importu
-origin_import_date: ""
-
-
-# 🧱 RESERVED ---------------------------------------------------------
-
-fm_reserved1: ""
-fm_reserved2: ""
----
+# 🆔 IDENTITY ---
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 
 # 📒 Improvement Log
 
-Zoznam drobných vylepšení a opráv vykonaných po nasadení.
+| Dátum | Zmena | Dôvod |
+|---|---|---|
+| **2026-10** | Pridanie `1 kΩ` ochranného rezistora do UART TX (`D11`) -> DFPlayer RX | Prevencia bzučania a poškodenia 3.3V vstupu audio dekodéra |
+| **2026-11** | Oprava `116` otvorených hrán a `1` non-manifold hrany v STL figúrke (`1.5 mm` solidifikácia) | Pôvodný mesh zlyhával v sliceroch a mal vzduchovú medzeru pod sedom |
+| **2026-11** | Vytvorenie kompletnej zostavy `anime_planter_assembly.stl` a samostatného tela `planter_dual_chamber.stl` | Predchádzajúce STL obsahovalo len figúrku bez kvetináča a suchej komory |
+| **2026-11** | Normalizácia mierky v Three.js prehliadači + prepínač STL | Eliminácia orezávania GLB modelu `0.01` mierky pri blízkom zoome |
+| **2026-11** | Doplnenie C++ mock testov (`test_otaku_fsm.cpp`) a interaktívneho ADC simulátora | Plné overenie hysterézie a stavového automatu bez fyzického hardvéru |
 
 ---
+
 **Navigation:** [⬆️ Up](./index.md) · [🏠 Home](../index.md)

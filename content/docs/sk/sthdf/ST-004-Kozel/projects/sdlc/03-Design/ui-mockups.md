@@ -9,133 +9,21 @@ fm_build: "2026-10-05T10:01:14.414308+00:00"
 fm_version_comment: ""
 
 
-# 🆔 IDENTITY --------------------------------------------------------
-
-# ID generuje CLI / skript
-
-# Unikátne UUID – generuje skript
-guid: "e28db99b-7345-468f-a867-072ec9e320a7"
-
-
-# 🧭 CONTEXT ---------------------------------------------------------
-
-# DAO / doména (knife, sdlc, q12, 7ds...) dopĺňa skript
-dao: "sthdf"
-
-# Názov zápisu – dopĺňa používateľ
-title: "ui mockups"
-
-# Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
-
-
-# 👥 AUTHORSHIP ------------------------------------------------------
-
-# Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
-
-# Zoznam autorov – generuje skript
-authors:
-  - "Roman Kazicka"
-
-
-# 🗂 CLASSIFICATION ---------------------------------------------------
-
-# Nadradená kategória – môže doplniť používateľ
-category: ""
-
-# Typ dokumentu (guide, case, tutorial...) – používateľ (voliteľné)
-type: ""
-
-# Priorita (low/medium/high) – voliteľné
-priority: ""
-
-# Tagy – odporúča sa 2–6 tagov.
-# Typy tagov:
-#   - rámce: knife, 7ds, sdlc, q12
-#   - účel: tutorial, guide, pattern, case-study
-#   - téma: git, backup, ai, communication
-#   - úroveň: beginner, intermediate, advanced
-tags: []
-
-
-# 🌍 LOCALIZATION -----------------------------------------------------
-
-# Jazyk dokumentu – doplní skript podľa štruktúry
-locale: "sk"
-
-
-# 🕒 LIFECYCLE --------------------------------------------------------
-
-# Dátum vytvorenia – generuje skript
-created: "2026-10-05 12:01"
-
-# Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 12:01"
-
-# Stav dokumentu – default "backlog"
-status: "backlog"
-
-# Viditeľnosť – default "public"
-privacy: "public"
-
-
-# ⚖ INTELLECTUAL PROPERTY -------------------------------------------
-
-# Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
-
-# Systémový vlastník práv
-rights_holder_system: "CAA / KNIFE / LetItGrow"
-
-# Licencia
-license: "CC-BY-NC-SA-4.0"
-
-# Disclaimer
-disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
-
-# Copyright
-copyright: "© 2025 Roman Kazicka"
-
-
-# 🔗 ORIGIN / PROVENANCE ---------------------------------------------
-
-# Repozitár pôvodu
-origin_repo: ""
-
-# URL pôvodného repozitára
-origin_repo_url: ""
-
-# Commit pôvodu
-origin_commit: ""
-
-# Branch pôvodu
-origin_branch: ""
-
-# Systém pôvodu (CAA/KNIFE/STHDF…)
-origin_system: "CAA"
-
-# Pôvodný autor
-origin_author: "Roman Kazicka"
-
-# Importovaný zdroj
-origin_imported_from: ""
-
-# Dátum importu
-origin_import_date: ""
-
-
-# 🧱 RESERVED ---------------------------------------------------------
-
-fm_reserved1: ""
-fm_reserved2: ""
----
+# 🆔 IDENTITY ---
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 
-# 🎨 UI Mockups
+# 🎨 UI / Interaction Design
 
-Návrhy obrazoviek (môžu byť odkazy na obrázky alebo nástroje).
+## 1. Fyzické interakčné rozhranie
+- **Akustický kanál:** hlasové upozornenie cez spodné zvukové štrbiny odrazom od dosky stola (`0.5 W`, `AUDIO_VOLUME = 22/30`).
+- **Vizuálny kanál:** stavová LED na `D6` — pokojné tlmené svetlo (`PWM 60`) v pohotovosti, rýchle blikanie (`350 ms`) pri smädnom stave `WAIT_WATER`.
+
+## 2. Webový Showcase (`index.html`)
+- **Sekcia 01 (3D Viewer):** Three.js plátno s prepínaním `Textured GLB`, `Print Assembly STL`, `Dual-Chamber STL`, `Figure 140mm STL` a presetmi kamery.
+- **Sekcia 02 (Konštrukcia):** SVG technický rez dvojkomory + blueprint schéma zapojenia pinov.
+- **Sekcia 03 (FSM & Voice):** posuvník `ADC 310–760` napojený na živý `PlanterState` automat, virtuálnu LED `D6` a zvukové karty.
 
 ---
+
 **Navigation:** [⬆️ Up](./index.md) · [🏠 Home](../index.md)

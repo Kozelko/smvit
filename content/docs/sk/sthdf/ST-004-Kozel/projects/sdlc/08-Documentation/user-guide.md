@@ -9,133 +9,21 @@ fm_build: "2026-10-05T10:01:14.411907+00:00"
 fm_version_comment: ""
 
 
-# 🆔 IDENTITY --------------------------------------------------------
-
-# ID generuje CLI / skript
-
-# Unikátne UUID – generuje skript
-guid: "3706b05a-eb94-4d30-a6ad-1c91dfa0a79c"
-
-
-# 🧭 CONTEXT ---------------------------------------------------------
-
-# DAO / doména (knife, sdlc, q12, 7ds...) dopĺňa skript
-dao: "sthdf"
-
-# Názov zápisu – dopĺňa používateľ
-title: "user guide"
-
-# Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
-
-
-# 👥 AUTHORSHIP ------------------------------------------------------
-
-# Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
-
-# Zoznam autorov – generuje skript
-authors:
-  - "Roman Kazicka"
-
-
-# 🗂 CLASSIFICATION ---------------------------------------------------
-
-# Nadradená kategória – môže doplniť používateľ
-category: ""
-
-# Typ dokumentu (guide, case, tutorial...) – používateľ (voliteľné)
-type: ""
-
-# Priorita (low/medium/high) – voliteľné
-priority: ""
-
-# Tagy – odporúča sa 2–6 tagov.
-# Typy tagov:
-#   - rámce: knife, 7ds, sdlc, q12
-#   - účel: tutorial, guide, pattern, case-study
-#   - téma: git, backup, ai, communication
-#   - úroveň: beginner, intermediate, advanced
-tags: []
-
-
-# 🌍 LOCALIZATION -----------------------------------------------------
-
-# Jazyk dokumentu – doplní skript podľa štruktúry
-locale: "sk"
-
-
-# 🕒 LIFECYCLE --------------------------------------------------------
-
-# Dátum vytvorenia – generuje skript
-created: "2026-10-05 12:01"
-
-# Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 12:01"
-
-# Stav dokumentu – default "backlog"
-status: "backlog"
-
-# Viditeľnosť – default "public"
-privacy: "public"
-
-
-# ⚖ INTELLECTUAL PROPERTY -------------------------------------------
-
-# Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
-
-# Systémový vlastník práv
-rights_holder_system: "CAA / KNIFE / LetItGrow"
-
-# Licencia
-license: "CC-BY-NC-SA-4.0"
-
-# Disclaimer
-disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
-
-# Copyright
-copyright: "© 2025 Roman Kazicka"
-
-
-# 🔗 ORIGIN / PROVENANCE ---------------------------------------------
-
-# Repozitár pôvodu
-origin_repo: ""
-
-# URL pôvodného repozitára
-origin_repo_url: ""
-
-# Commit pôvodu
-origin_commit: ""
-
-# Branch pôvodu
-origin_branch: ""
-
-# Systém pôvodu (CAA/KNIFE/STHDF…)
-origin_system: "CAA"
-
-# Pôvodný autor
-origin_author: "Roman Kazicka"
-
-# Importovaný zdroj
-origin_imported_from: ""
-
-# Dátum importu
-origin_import_date: ""
-
-
-# 🧱 RESERVED ---------------------------------------------------------
-
-fm_reserved1: ""
-fm_reserved2: ""
----
+# 🆔 IDENTITY ---
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 
-# 📚 User Guide
+# 📖 User Guide — Anime Planter
 
-Návod pre používateľa (inštalácia, používanie, FAQ).
+## Používanie webovej prezentácie (`index.html`)
+1. V sekcii **01 // 3D Model** prepínajte medzi `Textured GLB` a tlačiarenskými `.stl` zostavami; tlačidlami nižšie nastavíte pohľady alebo stiahnete súbory pre PrusaSlicer / Bambu Studio.
+2. V sekcii **03 // FSM & Voice** posúvajte slider simulovanej vlhkosti (`ADC 310–760`) a sledujte reakcie stavového automatu `PlanterState`, `D6` LED a zvukovú odozvu.
+
+## Používanie fyzického zariadenia
+1. Zasaďte sukulent (napr. Haworthia) do hornej komory a zasuňte senzor po rysku.
+2. Zapojte `5V` USB napájanie — zaznie úvodné privítanie (`0003.mp3`).
+3. Pri vyschnutí pôdy sa postava ozve (`0001.mp3`) a LED na `D6` začne blikať. Po zaliatí do `1–8 s` poďakuje (`0002.mp3`).
 
 ---
+
 **Navigation:** [⬆️ Up](./index.md) · [🏠 Home](../index.md)

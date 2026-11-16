@@ -9,133 +9,24 @@ fm_build: "2026-10-05T10:01:19.142126+00:00"
 fm_version_comment: ""
 
 
-# 🆔 IDENTITY --------------------------------------------------------
-
-# ID generuje CLI / skript
-
-# Unikátne UUID – generuje skript
-guid: "2735405b-62a7-498d-8050-477fcbc1bf9f"
-
-
-# 🧭 CONTEXT ---------------------------------------------------------
-
-# DAO / doména (knife, sdlc, q12, 7ds...) dopĺňa skript
-dao: "sthdf"
-
-# Názov zápisu – dopĺňa používateľ
-title: "feasibility study"
-
-# Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
-
-
-# 👥 AUTHORSHIP ------------------------------------------------------
-
-# Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
-
-# Zoznam autorov – generuje skript
-authors:
-  - "Roman Kazicka"
-
-
-# 🗂 CLASSIFICATION ---------------------------------------------------
-
-# Nadradená kategória – môže doplniť používateľ
-category: ""
-
-# Typ dokumentu (guide, case, tutorial...) – používateľ (voliteľné)
-type: ""
-
-# Priorita (low/medium/high) – voliteľné
-priority: ""
-
-# Tagy – odporúča sa 2–6 tagov.
-# Typy tagov:
-#   - rámce: knife, 7ds, sdlc, q12
-#   - účel: tutorial, guide, pattern, case-study
-#   - téma: git, backup, ai, communication
-#   - úroveň: beginner, intermediate, advanced
-tags: []
-
-
-# 🌍 LOCALIZATION -----------------------------------------------------
-
-# Jazyk dokumentu – doplní skript podľa štruktúry
-locale: "sk"
-
-
-# 🕒 LIFECYCLE --------------------------------------------------------
-
-# Dátum vytvorenia – generuje skript
-created: "2026-10-05 12:01"
-
-# Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 12:01"
-
-# Stav dokumentu – default "backlog"
-status: "backlog"
-
-# Viditeľnosť – default "public"
-privacy: "public"
-
-
-# ⚖ INTELLECTUAL PROPERTY -------------------------------------------
-
-# Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
-
-# Systémový vlastník práv
-rights_holder_system: "CAA / KNIFE / LetItGrow"
-
-# Licencia
-license: "CC-BY-NC-SA-4.0"
-
-# Disclaimer
-disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
-
-# Copyright
-copyright: "© 2025 Roman Kazicka"
-
-
-# 🔗 ORIGIN / PROVENANCE ---------------------------------------------
-
-# Repozitár pôvodu
-origin_repo: ""
-
-# URL pôvodného repozitára
-origin_repo_url: ""
-
-# Commit pôvodu
-origin_commit: ""
-
-# Branch pôvodu
-origin_branch: ""
-
-# Systém pôvodu (CAA/KNIFE/STHDF…)
-origin_system: "CAA"
-
-# Pôvodný autor
-origin_author: "Roman Kazicka"
-
-# Importovaný zdroj
-origin_imported_from: ""
-
-# Dátum importu
-origin_import_date: ""
-
-
-# 🧱 RESERVED ---------------------------------------------------------
-
-fm_reserved1: ""
-fm_reserved2: ""
----
+# 🆔 IDENTITY ---
 
 <!-- SDLC_INSTANCE_ID: ST-013-Strecko -->
 
-# 📈 Feasibility Study
+# 📈 Feasibility Study — OtakuPlanter
 
-Technická, ekonomická a organizačná uskutočniteľnosť.
+## 1. Technická uskutočniteľnosť
+- **Senzorika:** Bežné odporové sondy trpia elektrolýzou už do 2–4 týždňov. Kapacitný senzor **v1.2** má lakovaný povrch bez obnaženej medi, čím predlžuje životnosť na mesiace až roky.
+- **Výpočtová náročnosť:** ATmega328P (`16 MHz`, `2 KB SRAM`) s rezervou zvláda 16-prvkový kruhový buffer (`32 B` RAM) aj `SoftwareSerial` na `9600 baud` pre DFPlayer Mini.
+- **3D fabrikácia:** Celková zostava `125.2 × 200.1 × 169.6 mm` sa zmestí na štandardnú podložku `220 × 220 mm` (Prusa MK3/MK4, Ender-3, Bambu A1) bez potreby delenia dielov.
+
+## 2. Ekonomická uskutočniteľnosť
+- Cieľový rozpočet pod `20 €` bol splnený na **16,20 € s DPH** (všetky položky overené na `Techfun.sk` bez zahraničného poštovného).
+- Alternatíva s Wi-Fi (`ESP32` + cloud/aplikácia) by zbytočne zvýšila zložitosť aj odber prúdu bez pridanej hodnoty pre offline stolové upozornenie.
+
+## 3. Záver
+Projekt je technicky aj ekonomicky plne realizovateľný s nízkym rizikom a kompletnou možnosťou pred-produkčnej verifikácie v simulácii.
 
 ---
+
 **Navigation:** [⬆️ Up](./index.md) · [🏠 Home](../index.md)
