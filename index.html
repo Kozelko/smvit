@@ -1862,7 +1862,8 @@
       <!-- 3D Canvas -->
       <div class="viewer-container">
         <div class="viewer-model-tabs" role="tablist" aria-label="3D Model Switcher">
-          <button class="model-tab-btn active" data-model="glb">Textured GLB</button>
+          <button class="model-tab-btn active" data-model="planted">Planted Showcase</button>
+          <button class="model-tab-btn" data-model="glb">Textured GLB</button>
           <button class="model-tab-btn" data-model="assembly">Print Assembly STL</button>
           <button class="model-tab-btn" data-model="chamber">Dual-Chamber STL</button>
           <button class="model-tab-btn" data-model="figure">Figure 140mm STL</button>
@@ -3060,6 +3061,14 @@
     const modelTabs = document.querySelectorAll('.model-tab-btn');
 
     const MODEL_META = {
+      planted: {
+        title: 'Grimmjow Planter (Planted Showcase)',
+        desc: 'Website product preview of the Ø 90×19.5 mm slim-plinth Grimmjow planter potted with organic substrate, an emerald succulent rosette, blooming blossom, and capacitive v1.2 probe inside the Ø 30 mm lap cup.',
+        envelope: '116 × 113 × 155 mm',
+        cavity: 'Potted Soil + Succulent + Probe',
+        faces: '56,440 STL + Flora',
+        watertight: 'Visual Web Showcase'
+      },
       glb: {
         title: 'Grimmjow Arrancar #6 (Textured)',
         desc: 'Original rigged game mesh rendered with DoubleSide shading and scale-normalized camera rig to eliminate near-plane clipping.',
@@ -3122,6 +3131,7 @@
       let modelHeightNorm = 1.0;
 
       const PRINT_ESTIMATES = {
+        planted: 'Visual Product Preview (Soil & Plant) · Switch to Print Assembly STL for bare print mesh',
         glb: 'Display GLB only · Switch to STL tab for slicer cut & print stats',
         assembly: 'Slicer Est (0.2mm · 15% infill): ~88 g PLA · ~6h 45m',
         chamber: 'Slicer Est (0.2mm · 20% infill, 4 walls): ~44 g PETG/PLA · ~3h 15m',
@@ -3171,7 +3181,7 @@
         const wtEl = document.getElementById('spec-watertight');
         if (wtEl) {
           wtEl.textContent = meta.watertight;
-          wtEl.style.color = mode === 'glb' ? '#ffb703' : '#00e676';
+          wtEl.style.color = mode === 'glb' ? '#ffb703' : (mode === 'planted' ? '#2dd4bf' : '#00e676');
         }
         if (printEstLine && PRINT_ESTIMATES[mode]) {
           printEstLine.textContent = PRINT_ESTIMATES[mode];
@@ -3217,7 +3227,10 @@
             if (child.geometry) child.geometry.dispose();
             if (child.material) {
               const mats = Array.isArray(child.material) ? child.material : [child.material];
-              mats.forEach(m => m.dispose());
+              mats.forEach(m => {
+                if (m.map) m.map.dispose();
+                m.dispose();
+              });
             }
           }
         });
@@ -3319,8 +3332,157 @@
           return;
         }
 
+        function createSoilTexture() {
+          const cv = document.createElement('canvas');
+          cv.width = 128;
+          cv.height = 128;
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#382417';
+          ctx.fillRect(0, 0, 128, 128);
+          let seed = 42;
+          const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+          const tones = ['#23150d', '#4a3121', '#5a3d2a', '#2e1d12', '#c8b69b'];
+          for (let i = 0; i < 650; i++) {
+            ctx.fillStyle = i % 24 === 0 ? tones[4] : tones[i % 4];
+            ctx.beginPath();
+            ctx.arc(rnd() * 128, rnd() * 128, 0.8 + rnd() * 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          const tex = new THREE.CanvasTexture(cv);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+          return tex;
+        }
+
+        function buildPlantedShowcaseGroup(assemblyGeometry) {
+          const group = new THREE.Group();
+          group.rotation.x = -Math.PI / 2; // Align CAD Z-up to Three.js Y-up
+
+          const bodyMat = new THREE.MeshStandardMaterial({
+            color: 0xe6eaf4,
+            roughness: 0.44,
+            metalness: 0.06
+          });
+          group.add(new THREE.Mesh(assemblyGeometry, bodyMat));
+
+          // Exact lap soil cup center in CAD space: (7.5, -44.0), inner Ø 24.4 mm, floor Z=64..82
+          const cupX = 7.5;
+          const cupY = -44.0;
+          const flora = new THREE.Group();
+          flora.position.set(cupX, cupY, 0);
+          group.add(flora);
+
+          const soilTex = createSoilTexture();
+          const soilMat = new THREE.MeshStandardMaterial({
+            map: soilTex,
+            color: 0x5c3e2b,
+            roughness: 0.94,
+            metalness: 0.02
+          });
+          // Soil column inside the Ø 24.4 mm cup (Z = 64.2 .. 79.4)
+          const soilBody = new THREE.Mesh(new THREE.CylinderGeometry(11.8, 11.6, 15.2, 28), soilMat);
+          soilBody.rotation.x = Math.PI / 2;
+          soilBody.position.set(0, 0, 71.8);
+          flora.add(soilBody);
+
+          // Organic crowned soil mound at Z = 79.0 .. 81.4
+          const soilMound = new THREE.Mesh(new THREE.SphereGeometry(11.75, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), soilMat);
+          soilMound.rotation.x = Math.PI / 2;
+          soilMound.scale.set(1, 0.24, 1);
+          soilMound.position.set(0, 0, 79.2);
+          flora.add(soilMound);
+
+          // Decorative tiny river pebbles on soil surface
+          const pebbleMat = new THREE.MeshStandardMaterial({ color: 0xa69b8d, roughness: 0.85, metalness: 0.04 });
+          [[-6.8, -4.2, 80.1, 1.3], [7.2, -3.5, 80.0, 1.0], [-4.1, 7.6, 80.0, 1.1], [3.5, 6.8, 80.1, 0.9]].forEach(([px, py, pz, pr]) => {
+            const peb = new THREE.Mesh(new THREE.DodecahedronGeometry(pr, 0), pebbleMat);
+            peb.scale.set(1.2, 0.9, 0.65);
+            peb.position.set(px, py, pz);
+            flora.add(peb);
+          });
+
+          // Sculpted Echeveria Succulent Rosette (3 staggered leaf tiers)
+          const leafGeo = new THREE.SphereGeometry(2.6, 10, 8);
+          leafGeo.scale(0.68, 1.85, 0.36);
+          leafGeo.translate(0, 3.2, 0);
+
+          const tiers = [
+            { count: 9, color: 0x15803d, tilt: 1.15, scale: 1.24, z: 80.8, offset: 0.2 },
+            { count: 7, color: 0x22c55e, tilt: 0.78, scale: 0.98, z: 82.0, offset: 0.55 },
+            { count: 5, color: 0x34d399, tilt: 0.42, scale: 0.72, z: 83.2, offset: 0.95 }
+          ];
+          tiers.forEach((tier) => {
+            const leafMat = new THREE.MeshStandardMaterial({ color: tier.color, roughness: 0.52, metalness: 0.04 });
+            for (let k = 0; k < tier.count; k++) {
+              const ang = (k / tier.count) * Math.PI * 2 + tier.offset;
+              const holder = new THREE.Group();
+              holder.position.set(0, 0, tier.z);
+              holder.rotation.z = ang;
+              const leaf = new THREE.Mesh(leafGeo, leafMat);
+              leaf.scale.setScalar(tier.scale);
+              leaf.rotation.x = Math.PI / 2 - tier.tilt;
+              holder.add(leaf);
+              flora.add(holder);
+            }
+          });
+
+          // Slender blooming flower stalk rising cleanly into open lap space (Z = 82..99 mm)
+          const stemMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.58 });
+          const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.85, 16.5, 10), stemMat);
+          stem.rotation.x = Math.PI / 2 + 0.11;
+          stem.rotation.y = 0.05;
+          stem.position.set(0.4, -0.9, 90.0);
+          flora.add(stem);
+
+          // 6-petal coral-pink flower blossom + warm golden center at top of stalk
+          const flowerHead = new THREE.Group();
+          flowerHead.position.set(0.8, -1.8, 98.2);
+          flowerHead.rotation.x = -0.25; // Tilt subtly toward viewer
+          const petalGeo = new THREE.SphereGeometry(1.75, 10, 8);
+          petalGeo.scale(0.75, 1.5, 0.28);
+          petalGeo.translate(0, 2.2, 0);
+          const petalMat = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.42, metalness: 0.05 });
+          for (let p = 0; p < 6; p++) {
+            const pHolder = new THREE.Group();
+            pHolder.rotation.z = (p / 6) * Math.PI * 2;
+            const petal = new THREE.Mesh(petalGeo, petalMat);
+            petal.rotation.x = 0.42;
+            pHolder.add(petal);
+            flowerHead.add(pHolder);
+          }
+          const coreMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.48, emissive: 0x451a03, emissiveIntensity: 0.25 });
+          const flowerCore = new THREE.Mesh(new THREE.SphereGeometry(1.35, 12, 10), coreMat);
+          flowerCore.scale.set(1, 1, 0.7);
+          flowerHead.add(flowerCore);
+          flora.add(flowerHead);
+
+          // Tiny Capacitive Soil Sensor v1.2 PCB blade tucked neatly into back-right soil margin
+          const pcbGroup = new THREE.Group();
+          pcbGroup.position.set(5.2, 6.4, 83.2);
+          pcbGroup.rotation.z = -0.45;
+          pcbGroup.rotation.x = -0.12;
+          const pcbMat = new THREE.MeshStandardMaterial({ color: 0x0f5132, roughness: 0.38, metalness: 0.2 });
+          const pcbBlade = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.85, 11.0), pcbMat);
+          pcbGroup.add(pcbBlade);
+          const goldMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.3, metalness: 0.75 });
+          const trace = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.95, 5.5), goldMat);
+          trace.position.z = -1.8;
+          pcbGroup.add(trace);
+          const hdrMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 });
+          const jstHdr = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.5, 2.2), hdrMat);
+          jstHdr.position.z = 4.6;
+          pcbGroup.add(jstHdr);
+          flora.add(pcbGroup);
+
+          return group;
+        }
+
         const mountStlGeometry = (geometry) => {
           geometry.computeVertexNormals();
+          if (mode === 'planted') {
+            mountNormalizedModel(buildPlantedShowcaseGroup(geometry));
+            return;
+          }
           const mat = new THREE.MeshStandardMaterial({
             color: mode === 'chamber' ? 0xcfd6e6 : 0xe4e8f2,
             roughness: 0.42,
@@ -3331,9 +3493,10 @@
           mountNormalizedModel(mesh);
         };
 
-        if (window.OTAKU_STL_DATA && window.OTAKU_STL_DATA[mode]) {
+        const stlKey = mode === 'planted' ? 'assembly' : mode;
+        if (window.OTAKU_STL_DATA && window.OTAKU_STL_DATA[stlKey]) {
           try {
-            const buffer = base64ToArrayBuffer(window.OTAKU_STL_DATA[mode]);
+            const buffer = base64ToArrayBuffer(window.OTAKU_STL_DATA[stlKey]);
             const geometry = stlLoader.parse(buffer);
             mountStlGeometry(geometry);
             return;
@@ -3341,6 +3504,7 @@
         }
 
         const stlPaths = {
+          planted: '3d_models/anime_planter_assembly.stl',
           assembly: '3d_models/anime_planter_assembly.stl',
           chamber: '3d_models/planter_dual_chamber.stl',
           figure: '3d_models/grimmjow_140mm_ready.stl'
@@ -3363,7 +3527,7 @@
       });
 
       // Default initial load
-      loadModelByMode('glb');
+      loadModelByMode('planted');
 
       btnRotate.addEventListener('click', () => {
         controls.autoRotate = !controls.autoRotate;
