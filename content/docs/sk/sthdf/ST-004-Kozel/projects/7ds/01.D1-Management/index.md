@@ -74,7 +74,7 @@ created: "2026-10-05 12:01"
 modified: "2026-10-05 12:01"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,13 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 
-# D2 – Motivation
+# D1 – Management (`PRJ_004` OtakuPlanter)
 
-Stakeholderi, dôvody a dopady.
+Riadenie semestrálneho projektu **OtakuPlanter** (Bc. Peter Brandajský (`ST004`) v tíme `ST004` + `ST013`) podľa rámca 7Ds a metodiky STHDF.
+
+- **Rozsah:** Autonómny offline smart kvetináč s 3D tlačenou anime figúrkou Grimmjowa, kapacitným senzorom vlhkosti `v1.2`, `Arduino Nano` a `DFPlayer Mini` (`16,20 €` BOM).
+- **Kľúčové výstupy:** [Goals & Expectations](./01.Goals-Expectation/index.md), [Plans & Milestones](./02.Plans-Milestones/index.md), [SWOT](./04.Decisions/03.SWOT/index.md), [Risks](./04.Decisions/04.Risks/index.md).
+- **Spolupráca:** GitHub (`Kozelko/smvit`), jasné rozdelenie na HW/FW/EA/Web (`ST004`) a 3D CAD/FDM tlač (`ST013`).
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)

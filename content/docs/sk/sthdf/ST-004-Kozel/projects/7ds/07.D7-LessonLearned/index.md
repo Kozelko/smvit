@@ -74,7 +74,7 @@ created: "2026-10-05 12:01"
 modified: "2026-10-05 12:01"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,15 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 
-# D7 – Lessons Learned
+# D7 – Lessons Learned (`PRJ_004` OtakuPlanter)
 
-Získané poznatky a odporúčania.
+## Čo sa osvedčilo
+- **Verifikácia skôr než nákup:** Mock C++ testy a automatická kontrola vodotesnosti STL odhalili okrajové chyby (`float32` kolaps krátkych hrán, levitujúci zadok postavy) skôr, než by zničili 3D tlač.
+- **Oddelený dutý podstavec:** Presun elektroniky z úzkeho valca pod kvetináčom do zospodu otvoreného `Ø 76 × 14 mm` podstavca vyriešil prístupnosť aj stabilitu postavy.
+
+## Na čo si dať pozor / Ďalšie kroky
+- **Mierka a rozmery montáže:** Pri 1:1 veľkosti (`14 mm` výška komory) je nutné spájkovať kábliky naplocho bez zvislých Dupontov; pre nepájivé pole by bolo vhodné zvýšiť podstavec na `~32 mm` a pre bežný sukulent + `45 mm` senzor zväčšiť celú mierku v sliceri na `160–180 %`.
+- **Budúce rozšírenia:** Deep-sleep režim na Li-Ion batériu, adresovateľné RGB LED v očiach postavy a vymeniteľné microSD hlasové balíčky.
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)

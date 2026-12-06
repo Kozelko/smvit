@@ -12,11 +12,11 @@
 
 **Anime Planter** je inteligentný kvetináč navrhnutý pre sukulenty a izbové rastliny, ktorý spája **3D digitálnu fabrikáciu** a **lokálny vstavaný hardvér**:
 
-- **Fyzický dizajn:** 140 mm vysoká 3D tlačená figúrka Grimmjowa v sediacej póze, ktorej lono slúži ako lôžko pre valcový kvetináč s priemerom **Ø 78 mm**.
+- **Fyzický dizajn:** 3D tlačená sediaca figúrka Grimmjowa usadená na štíhlom okrúhlom podstavci (`Ø 90 × 19,5 mm`) so zadným oporným podsedákom a kompaktným kvetináčom (`Ø 30,4 mm`, vnútro `Ø 24,4 × 18 mm`) priamo v lone postavy.
 - **Autonómna prevádzka:** Zariadenie nepotrebuje žiadnu mobilnú aplikáciu, Wi-Fi ani cloud. Funguje 100% lokálne v izbe okamžite po pripojení 5V napájania.
 - **Akustické hlášky:** Modul **DFPlayer Mini** a 0.5W reproduktor v reálnom čase prehrávajú hlasové reakcie postavy. Keď pôda vyschne, figúrka si vypýta vodu (*„Yamete kudasai! Mizu o kudasai!“*). Po zaliatí sa poďakuje (*„Arigatō!“*).
 - **Nekorodujúci kapacitný senzor:** Na rozdiel od bežných odporových senzorov, ktoré kvôli elektrolýze do pár týždňov zhrdzavejú, kapacitný senzor v1.2 meria permitivitu pôdy bez priameho kontaktu medi s vodou.
-- **Dvojkomorová konštrukcia:** Vrchná vlhká pestovateľská komora (hĺbka 50 mm) je od spodnej suchej komory s elektronikou (výška 30 mm) hermeticky oddelená vodotesnou prepážkou s tesnením.
+- **Dvojkomorová konštrukcia:** Horný kvetináč v lone má plné `2 mm` dno a skrytý `Ø 7,6 mm` káblový tunel vedúci do zospodu otvorenej suchej komory v podstavci (`Ø 76 × 14 mm`) so zadným `14 × 7 mm` USB-C výrezom.
 
 ---
 
@@ -24,13 +24,14 @@
 
 | Súbor / Priečinok | Typ | Popis |
 |---|---|---|
-| [`index.html`](./index.html) | Webový showcase | Kompletná interaktívna prezentácia s Three.js GLB/STL prehliadačom, SVG schémou zapojenia, interaktívnym ADC/FSM simulátorom a kusovníkom. |
-| [`3d_models/`](./3d_models/) | 3D modely (STL / FBX) | Manifold-opravené watertight STL súbory: `anime_planter_assembly.stl` (125×200×170 mm), `planter_dual_chamber.stl` (Ø 78 mm kvetináč + 30 mm suchá komora) a `grimmjow_140mm_ready.stl` (140 mm figúrka). |
+| [`index.html`](./index.html) | Webový showcase | Kompletná interaktívna prezentácia s Three.js *Planted Showcase* (zemina + sukulent + kvietok + sonda), GLB/STL prehliadačom, Z-rezom, SVG schémou zapojenia, ADC/FSM simulátorom a kusovníkom. |
+| [`3d_models/`](./3d_models/) | 3D modely (STL / FBX) | 100 % watertight STL súbory: `anime_planter_assembly.stl` (`116,2 × 113,4 × 154,5 mm`, `56 440` plôch), `anime_planter_mini_80mm.stl` (`60,2 × 58,7 × 80,0 mm`, `55 428` plôch pre rýchlu testovaciu tlač), `planter_dual_chamber.stl` a `grimmjow_140mm_ready.stl`. |
 | [`firmware/`](./firmware/) | Arduino C++ & Testy | Firmvér [`otaku_planter.ino`](./firmware/otaku_planter/otaku_planter.ino), C++ host unit testy FSM ([`test_otaku_fsm.cpp`](./firmware/tests/test_otaku_fsm.cpp)) a SD karta audio návestia ([`firmware/sdcard/`](./firmware/sdcard/README.md)). |
 | [`EA_ST004_AutoLogin.eaps`](./EA_ST004_AutoLogin.eaps) | Enterprise Architect | Konfiguračné pripojenie na centrálny Enterprise Architect model (UML Use Case, Component a State Machine diagramy). |
 | [`OtakuPlanter.qea`](./OtakuPlanter.qea) | Enterprise Architect | Lokálny SQLite model systémovej architektúry projektu. |
-| [`OtakuPlanter_Pitch_Presentation.pptx`](./OtakuPlanter_Pitch_Presentation.pptx) | Prezentácia | 6-slajdový Pitch Deck projektu (Problém, Riešenie, Hodnota, Hardvér, Tím). |
-| [`content/docs/`](./content/docs/) | Dokumentácia STHDF | 7 povinných akademických výstupov predmetu (About Me, KNIFE príspevky, Project Summary, Outcomes, Pitch, Final a Reflexia). |
+| [`OtakuPlanter_Final_Presentation.pptx`](./OtakuPlanter_Final_Presentation.pptx) | Finálna prezentácia | 10-slajdová finálna obhajoba podľa osnov STHDF (10–12 min, SK aj EN verzia `OtakuPlanter_Final_Presentation_EN.pptx` + scenáre `OtakuPlanter_Presentation_Script*.md`). |
+| [`OtakuPlanter_Pitch_Presentation.pptx`](./OtakuPlanter_Pitch_Presentation.pptx) | Pitch Deck | 6-slajdový úvodný Pitch Deck projektu. |
+| [`content/docs/`](./content/docs/) | Dokumentácia STHDF | Povinné akademické výstupy predmetu (About Me, KNIFE príspevky, Project Summary, Outcomes, Pitch, Final, Reflexia, SDLC a 7Ds). |
 
 ---
 

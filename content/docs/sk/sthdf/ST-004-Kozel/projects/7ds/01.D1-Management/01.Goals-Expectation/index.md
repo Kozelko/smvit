@@ -74,7 +74,7 @@ created: "2026-10-05 12:01"
 modified: "2026-10-05 12:01"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,18 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 
-# Goals & Expectations
+# Goals & Expectations — OtakuPlanter
 
-Sekcia **Goals & Expectations** – vyplňte obsah podľa potreby.
+## Hlavné ciele projektu
+1. **100 % lokálna autonómia:** Zariadenie funguje ihneď po pripojení 5 V USB napájania bez Wi-Fi, cloudu a mobilných aplikácií.
+2. **Spoľahlivé snímanie bez korózie:** Kapacitný senzor pôdnej vlhkosti `v1.2` + 16-vzorkový filter + hysterézia `450/620`.
+3. **Bezpečná vodotesná 3D konštrukcia:** Oddelená horná miska na substrát s plným 2 mm dnom a zospodu prístupná suchá elektronická komora v tenkom podstavci (`100 % watertight STL`).
+4. **Nízky rozpočet:** Kompletná elektronika do `20 €` (reálne `16,20 €` z Techfun.sk).
+
+## Očakávania & kritériá prijatia
+- `7/7` úspešných C++ unit testov nad reálnym firmvérom `otaku_planter.ino`.
+- `is_watertight == True` na plnom aj mini 80 mm STL modeli bez prienikov v dutinách.
+- Funkčný interaktívny webový showcase (`index.html`) + kompletné KNIFE, EA a 7Ds podklady.
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)
+**Navigation:** [⬆️ Up](../index.md)

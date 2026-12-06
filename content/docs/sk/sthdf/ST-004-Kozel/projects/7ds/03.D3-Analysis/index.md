@@ -74,7 +74,7 @@ created: "2026-10-05 12:01"
 modified: "2026-10-05 12:01"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,13 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 
-# D3 – Analysis
+# D3 – Analysis (`PRJ_004` OtakuPlanter)
 
-Zdroje, analýzy a vstupy.
+## Kľúčové analytické rozhodnutia
+1. **Kapacitný vs. odporový senzor:** Zvolený kapacitný senzor `v1.2` (`1,50 €`) — žiadna elektrolýza medi, dlhá životnosť, analógový výstup `~760` (sucho) až `~310` (voda).
+2. **Arduino Nano vs. ESP32:** Zvolené `Arduino Nano ATmega328P` (`5,45 €`) pre 100 % offline prevádzku bez konfigurácie Wi-Fi a jednoduché 5 V napájanie.
+3. **Analýza 3D geometrie:** Pôvodný low-poly model stál len na 3 spodných bodoch a mal otvorené hrany; analýzou výškového profilu panvy sme navrhli `Ø 90 × 19,5 mm` podstavec so zospodu otvorenou komorou a zadnou oporou (`seat_bolster`).
+4. **Ekonomická analýza:** Celkový BOM elektroniky je **`16,20 €`** + `~2,50 €` PLA filamentu (podrobnosti v `sdlc/02-Analysis/feasibility-study.md`).
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)

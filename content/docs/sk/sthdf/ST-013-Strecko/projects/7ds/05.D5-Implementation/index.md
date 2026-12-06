@@ -74,7 +74,7 @@ created: "2026-10-05 12:01"
 modified: "2026-10-05 12:01"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,12 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-013-Strecko -->
 
-# D5 – Implementation
+# D5 – Implementation (`PRJ_004` OtakuPlanter)
 
-Realizácia a implementačné detaily.
+## Implementované časti systému
+1. **Firmvér (`firmware/otaku_planter/otaku_planter.ino`):** 6-stavový FSM (`INIT → STANDBY → MEASURE → ALERT_THIRSTY → WAIT_WATER → WATERED_HAPPY`), 16-vzorkový kruhový priemer, hysterézia `DRY_THRESHOLD = 620`, `WET_THRESHOLD = 450`, `REMINDER_COOLDOWN_MS = 3 600 000 ms`.
+2. **3D BSP CSG pipeline:** Vlastný Python + `trimesh` generátor dutín s `Link-Condition` kolapsom krátkych hrán a `float32` disambiguáciou; výstupy `anime_planter_assembly.stl` (plná verzia) a `anime_planter_mini_80mm.stl` (80 mm testovacia verzia, ~23 g PLA).
+3. **Webové digitálne dvojča (`index.html` + `assets/stl_data.js`):** Three.js 3D prehliadač s režimom *Planted Showcase* (substrát, sukulent, kvietok, sonda v1.2), Z-rezom, SVG schémou zapojenia, zvukovým soundboardom a interaktívnym ADC/FSM simulátorom.
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)

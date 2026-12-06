@@ -74,7 +74,7 @@ created: "2026-10-05 12:01"
 modified: "2026-10-05 12:01"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,12 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 
-# D6 – Verification & Testing
+# D6 – Verification & Testing (`PRJ_004` OtakuPlanter)
 
-Overenie kvality a testovanie.
+## Prehľad overenia (pozri detail v `sdlc/05-Testing/test-results.md`)
+- **Firmvér (Host C++17 unit testy):** `test_otaku_fsm.cpp` pod mock hlavičkami (`Arduino.h`, `SoftwareSerial.h`, `DFRobotDFPlayerMini.h`) → **`7/7 PASS`**, `0` varovaní kompilátora.
+- **3D Geometria (`trimesh`):** `is_watertight == True` po znovunačítaní binárneho `float32` STL z disku pre všetky 4 modely (`anime_planter_assembly.stl`, `anime_planter_mini_80mm.stl`, `planter_dual_chamber.stl`, `grimmjow_140mm_ready.stl`) + `0` vrcholov a `0` ray-hit prienikov v suchej aj vlhkej komore.
+- **Web & Prezentácie:** Overené `3/3` inline skripty v `index.html`, `node --check assets/stl_data.js` (byte-for-byte zhodné s STL) a `10/10` slajdov v SK aj EN finálnej prezentácii.
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)

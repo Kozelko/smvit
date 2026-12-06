@@ -74,7 +74,7 @@ created: "2026-10-05 12:01"
 modified: "2026-10-05 12:01"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,12 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 
-# D2 – Motivation
+# D2 – Motivation (`PRJ_004` OtakuPlanter)
 
-Stakeholderi, dôvody a dopady.
+## Prečo tento projekt vznikol
+- **Problém:** Študenti a zaneprázdnení ľudia zabúdajú polievať izbové rastliny. Bežné kvetináče nedávajú spätnú väzbu a komerčné IoT riešenia vyžadujú drahý hardvér, Wi-Fi, cloud a notifikácie, ktoré používateľ ignoruje.
+- **Pridaná hodnota:** Gamifikácia starostlivosti o rastlinu cez zberateľskú 3D figúrku Grimmjowa, ktorá sa ozve priamo hlasom v miestnosti (*„Yamete kudasai! Mizu o kudasai!“* / *„Arigatō!“*).
+- **Stakeholderi:** Študenti a anime fanúšikovia (používatelia), vyučujúci STHDF/FIIT (hodnotenie systémového prístupu a digitálnej fabrikácie), FabLab/3D tlačiarne (výrobné obmedzenia).
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)

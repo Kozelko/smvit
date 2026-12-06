@@ -9,7 +9,7 @@ fm_build: "2026-10-05T10:01:14.472418+00:00"
 fm_version_comment: ""
 
 
-# 🆔 IDENTITY ---
+---
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 

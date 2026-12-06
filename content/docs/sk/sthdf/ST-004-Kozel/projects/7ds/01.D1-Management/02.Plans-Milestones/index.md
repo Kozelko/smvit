@@ -74,7 +74,7 @@ created: "2026-10-05 12:01"
 modified: "2026-10-05 12:01"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,15 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 
-# Plans & Milestones
+# Plans & Milestones — OtakuPlanter
 
-Sekcia **Plans & Milestones** – vyplňte obsah podľa potreby.
+| Míľnik | Obdobie | Obsah | Stav |
+|---|---|---|---|
+| **M1 – Analýza & BOM** | Týždeň 1–4 | Project Summary, 7Ds/SDLC základy, výber BOM (`16,20 €`), EA model (`OtakuPlanter.qea`) | **DONE** |
+| **M2 – Firmvér & Testy** | Týždeň 5–7 | `otaku_planter.ino` (6-stavový FSM, hysterézia), C++ mock harness (`7/7 PASS`), audio stopy | **DONE** |
+| **M3 – 3D CAD & Oprava** | Týždeň 8–10 | Python BSP CSG solver, `anime_planter_assembly.stl` (`56 440` plôch) + `anime_planter_mini_80mm.stl` | **DONE** |
+| **M4 – Web & KNIFE** | Týždeň 11 | Interaktívny Three.js showcase (*Planted Showcase*, STL rez, FSM simulátor), oba KNIFE príspevky | **DONE** |
+| **M5 – Finálna obhajoba** | Týždeň 12 | Finálna 10–12 min prezentácia (SK/EN), kompletná 7Ds/SDLC dokumentácia a reflexia | **DONE** |
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)
+**Navigation:** [⬆️ Up](../index.md)

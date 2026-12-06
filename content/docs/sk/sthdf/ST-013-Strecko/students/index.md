@@ -74,7 +74,7 @@ created: "2026-10-05 12:01"
 modified: "2026-10-05 12:01"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -151,13 +151,13 @@ Toto je rozcestník k tvojim povinným výstupom pre tento predmet.
 > procesom) — podľa pokynov kurzu.
 
 ## Rýchly checklist
-- [ ] About Me vyplnené
-- [ ] Knowledge Contribution (KNIFE) publikované / referencované
-- [ ] Project Summary schválené vyučujúcim
-- [ ] Project Outcomes doplnené o odkazy (repo, video, demo)
-- [ ] Pitch hotový (5–7 min)
-- [ ] Finálna prezentácia hotová (10–12 min)
-- [ ] Reflexia pridaná
+- [x] About Me vyplnené
+- [x] Knowledge Contribution (KNIFE) publikované / referencované
+- [x] Project Summary schválené vyučujúcim
+- [x] Project Outcomes doplnené o odkazy (repo, video, demo)
+- [x] Pitch hotový (5–7 min)
+- [x] Finálna prezentácia hotová (10–12 min)
+- [x] Reflexia pridaná
 
 ## Ako pracovať (mini-návod)
 1. Otvor príslušnú stránku vyššie a doplň obsah.

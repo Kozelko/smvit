@@ -74,7 +74,7 @@ created: "2026-10-05 12:01"
 modified: "2026-10-05 12:01"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,12 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-013-Strecko -->
 
-# SWOT
+# SWOT Analýza — OtakuPlanter
 
-Sekcia **SWOT** – vyplňte obsah podľa potreby.
+| | Pozitívne | Negatívne |
+|---|---|---|
+| **Interné** | **Strengths (Silné stránky):** Nízka cena (`16,20 €`), 100 % offline prevádzka, jedinečný anime dizajn, automaticky verifikovaný STL aj C++ firmvér. | **Weaknesses (Slabé stránky):** Malý objem misky v mierke 1:1 (`Ø 24,4 × 18 mm` len pre mach/mini sukulent), nízka komora (`14 mm`) vyžaduje spájkovanie bez zvislých Dupontov. |
+| **Externé** | **Opportunities (Príležitosti):** Vymeniteľné figúrky a tematické microSD hlasové balíčky, DIY/STL digitálny predaj (Etsy, anime festivaly), Li-Ion deep-sleep verzia. | **Threats (Hrozby):** Licenčné práva pri komerčnom predaji anime postáv (pre komerciu nutné originálne postavy), variabilita kalibrácie podľa druhu zeminy. |
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../../index.md)
+**Navigation:** [⬆️ Up](../index.md)

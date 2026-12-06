@@ -74,7 +74,7 @@ created: "2026-10-05 12:01"
 modified: "2026-10-05 12:01"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,15 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 
-# Risks
+# Register rizík & Mitigácie — OtakuPlanter
 
-Sekcia **Risks** – vyplňte obsah podľa potreby.
+| Riziko | Dopad | Mitigácia v projekte |
+|---|---|---|
+| **Zatečenie vody k elektronike** | Vysoký (skrat MCU/DFPlayer) | Plné `2 mm` vodotesné dno kvetináča, elektronika presunutá do oddeleného dutého podstavca (`Ø 76 × 14 mm`) + FDM tlač 4–6 perimetrov (KNIFE `ST013`). |
+| **Korózia vlhkostného senzora** | Stredný (zlyhanie do týždňov) | Použitý izolovaný kapacitný senzor `v1.2` namiesto odporovej vidličkovej sondy (KNIFE `ST004`). |
+| **Kmitanie a spam hlasových hlášok** | Stredný (rušenie v noci) | 16-vzorkový kĺzavý priemer + pásmo hysterézie `450..620` + `60 min` cooldown. |
+| **Nestabilita / levitácia 3D výtlačku** | Vysoký (zlyhanie tlače) | Pridaný zadný oporný podsedák (`seat_bolster`), predné nohy zapustené do `5,5 mm` dosky a `Link-Condition` manifold oprava (`is_watertight=True`). |
+| **Praskanie zvuku na UART linke** | Nízky | Sériový ochranný `1 kΩ` rezistor medzi `D11` Arduina (5 V) a `RX` DFPlayera (3.3 V). |
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../../index.md)
+**Navigation:** [⬆️ Up](../index.md)

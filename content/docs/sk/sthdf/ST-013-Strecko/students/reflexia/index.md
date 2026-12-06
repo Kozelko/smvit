@@ -9,7 +9,7 @@ fm_build: "2026-10-05T10:01:19.205575+00:00"
 fm_version_comment: ""
 
 
-# 🆔 IDENTITY ---
+---
 
 <!-- SDLC_INSTANCE_ID: ST-013-Strecko -->
 

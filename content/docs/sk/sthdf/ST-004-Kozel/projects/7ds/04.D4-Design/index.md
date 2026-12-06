@@ -74,7 +74,7 @@ created: "2026-10-05 12:01"
 modified: "2026-10-05 12:01"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,22 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 
-# D4 – Design
+# D4 – Design (`PRJ_004` OtakuPlanter)
 
-Návrh riešenia a jeho štruktúra.
+## 1. Hardvérový návrh a pinout
+- `A0` ← Kapacitný senzor `v1.2` (`AOUT`), napájanie `5V / GND`
+- `D10` ← `DFPlayer Mini TX`, `D11` → `1 kΩ` → `DFPlayer Mini RX` (`SoftwareSerial`)
+- `D6` → `220 Ω` → Stavová PWM LED (dýchanie očí)
+- `SPK_1 / SPK_2` → Reproduktor `8Ω 0.5W` (`Ø 40 mm`)
+
+## 2. Mechanický 3D CAD návrh (`anime_planter_assembly.stl`)
+- **Rozmery:** `116,2 × 113,4 × 154,5 mm` (`56 440` plôch, `100 % watertight`)
+- **Horný kvetináč v lone:** `Ø 30,4 mm` vonkajší (`Ø 24,4 × 18 mm` vnútro, plné `2 mm` dno) v `Z = 62..82 mm`
+- **Káblový tunel:** skrytý `Ø 8,4 mm` kanálik cez telo + `Ø 7,6 mm` otvor v doske podstavca
+- **Spodný dutý podstavec:** `Ø 90 × 19,5 mm`, zdola otvorená `Ø 76 × 14 mm` komora, `14 × 7 mm` zadný USB-C výrez a zadný oporný podsedák (`Z = 19..41 mm`).
+
+## 3. Systémový model
+- Kompletné UML/SysML diagramy (Use Case, Component, State Machine) sú v `OtakuPlanter.qea`.
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)

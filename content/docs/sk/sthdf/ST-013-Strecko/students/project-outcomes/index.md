@@ -7,38 +7,38 @@ fm_build: "2026-10-05T10:01:19.207529+00:00"
 
 # Poznámka k verzii – voliteľné
 fm_version_comment: ""
-
-
-# 🆔 IDENTITY ---
+---
 
 <!-- SDLC_INSTANCE_ID: ST-013-Strecko -->
 
-# 📦 Project Outcomes — Anime Planter (`PRJ_004`)
+# 📦 Project Outcomes — OtakuPlanter (`PRJ_004`)
 
-## 🔖 Stav projektu (Digitálne dvojča & Simulácia)
-Projekt **Anime Planter** (`ST004` + `ST013`) má kompletne dokončenú softvérovú, modelovú, simulačnú aj CAD časť. Vzhľadom na to, že nákup elektroniky a fyzická FDM tlač môžu byť vynechané alebo odložené, bola funkčnosť overená **digitálne a host-testami** (C++ unit testy reálneho `.ino` kódu, `trimesh` kontrola vodotesnosti STL a interaktívny webový simulátor).
+## 🔖 Stav projektu (Digitálne dvojča, CAD & Overenie)
+Projekt **OtakuPlanter** (`ST004` + `ST013`) má kompletne dokončenú softvérovú, modelovú, simulačnú, dokumentačnú aj 3D CAD časť pripravenú na FDM tlač (vrátane zmenšenej 80 mm testovacej verzie). Funkčnosť firmvéru aj geometrie bola overená automatizovanými host-testami (`g++` unit testy reálneho `.ino` kódu, `trimesh` watertight & ray-cast kontrola STL a interaktívny webový simulátor).
 
 | Oblasť | Výstup v repozitári | Stav overenia |
 |---|---|---|
-| **3D CAD / STL** | `anime_planter_assembly.stl`, `planter_dual_chamber.stl`, `grimmjow_140mm_ready.stl` | **DONE** — 100 % watertight po exporte (`trimesh`) |
-| **Arduino Firmware** | `firmware/otaku_planter/otaku_planter.ino` | **DONE** — 7/7 C++ FSM testov úspešných (`test_otaku_fsm.cpp`) |
-| **Audio Asset Kit** | `firmware/sdcard/wav/0001..0003.wav` + `README.md` | **DONE** — pripravené zvukové návestia |
-| **Web Showcase & Sim** | `index.html` (GLB/STL prepínač, schéma zapojenia, ADC/FSM simulátor) | **DONE** — HTML/JS/HTTP overené |
-| **Architektúra** | `OtakuPlanter.qea`, `OtakuPlanter_EA_Model.xml`, `OtakuPlanter_Pitch_Presentation.pptx` | **DONE** |
-| **Fyzický prototyp** | Kúpa BOM (`16,20 €`), spájkovanie/nepájivé pole, mokré testovanie zeminy | **DEFERRED** *(nahradené digitálnou verifikáciou)* |
+| **3D CAD / STL (Plná verzia)** | `3d_models/anime_planter_assembly.stl` (`116,2 × 113,4 × 154,5 mm`, `56 440` plôch) | **DONE** — `100 % watertight`, `0` kolízií v dutinách |
+| **3D CAD / STL (Mini 80 mm)** | `3d_models/anime_planter_mini_80mm.stl` (`60,2 × 58,7 × 80,0 mm`, `55 428` plôch) | **DONE** — `100 % watertight`, vycentrovaný na `Z = 0` |
+| **Pomocné STL** | `planter_dual_chamber.stl` (`2 748` plôch), `grimmjow_140mm_ready.stl` (`7 138` plôch) | **DONE** — `100 % watertight` |
+| **Arduino Firmware** | `firmware/otaku_planter/otaku_planter.ino` (6-stavový FSM, 16× filter, hysterézia `450/620`) | **DONE** — `7/7` C++ testov PASS (`test_otaku_fsm.cpp`) |
+| **Audio Asset Kit** | `firmware/sdcard/wav/0001..0003.wav` + `assets/audio/*.mp3` | **DONE** — pripravené hlasové stopy |
+| **Web Showcase & Sim** | `index.html` (*Planted Showcase* so zeminou a sukulentom, GLB/STL prepínač, SVG schéma, FSM sim) | **DONE** — `HTMLParser` + `node --check` OK |
+| **Architektúra & Prezentácie** | `OtakuPlanter.qea`, `OtakuPlanter_Final_Presentation.pptx` (SK/EN), `OtakuPlanter_Pitch_Presentation.pptx` | **DONE** — 10-slajdová obhajoba (10–12 min) |
+| **Fyzická elektronika (mokré testy)** | Nákup BOM (`16,20 €`), spájkovanie a 24h test v zemine | **DEFERRED** *(zastúpené digitálnym dvojčaťom + mini 80 mm tlačou)* |
 
 ## 🧩 Výstupy podľa SDLC / V-modelu
-1. **Business požiadavky** — definované v `students/project-summary/index.md` a `sdlc/01-Requirements/` (autonómny offline prevádzkový režim bez cloudu, budget do 20 €).
-2. **Top Level & Solution Architecture** — modelované v Enterprise Architect (`OtakuPlanter.qea`) a zdokumentované v `sdlc/03-Design/architecture-diagram.md`.
-3. **Analysis** — porovnanie kapacitného vs. odporového senzora a ekonomická analýza (`sdlc/02-Analysis/feasibility-study.md`).
-4. **Design** — dvojkomorový mechanický rez (Ø 78×50 mm mokrá + 30 mm suchá komora) a pinout `A0 / D10 / D11 / D6`.
-5. **Implementation** — C++17 kompatibilný firmvér `otaku_planter.ino`, opravené `1.5 mm` manifold STL telesá, interaktívny Three.js prehliadač.
-6. **Verification & Testing** — automatizovaný `g++` testovací harness `firmware/tests/test_otaku_fsm.cpp`, Python `trimesh` kontrola STL, `HTMLParser` + `node --check`.
-7. **Operation / Release** — statická prezentácia pripravená v root `index.html` pre GitHub Pages.
+1. **Business požiadavky** — definované v `students/project-summary/index.md` a `sdlc/01-Requirements/` (100 % offline prevádzka bez cloudu, BOM do 20 €).
+2. **Architektúra** — formálny model v Enterprise Architect (`OtakuPlanter.qea`) a `sdlc/03-Design/`.
+3. **Analýza** — porovnanie kapacitného vs. odporového senzora a ekonomická štúdia (`sdlc/02-Analysis/feasibility-study.md`).
+4. **Konštrukčný dizajn** — štíhly dutý podstavec (`Ø 90 × 19,5 mm`, zospodu otvorená `Ø 76 × 14 mm` komora s USB-C výrezom), zadný podsedák (`seat_bolster`), skrytý `Ø 7,6 mm` tunel a kompaktný `Ø 30,4 mm` kvetináč v lone (`Z = 62..82 mm`).
+5. **Implementácia** — C++17 kompatibilný firmvér `otaku_planter.ino`, Python BSP CSG generátor vodotesných STL, Three.js webový showcase.
+6. **Verifikácia & Testovanie** — `g++` testovací harness `test_otaku_fsm.cpp` (`7/7 PASS`), `trimesh` STL reload & ray-cast kontrola, `node --check`.
+7. **Operation / Release** — statický showcase v root `index.html` pripravený pre GitHub Pages.
 
-## 🧭 Porovnanie s pôvodným plánom (Project Summary)
-- **Splnené nad plán:** K pôvodnému surovému modelu `grimmjow2.stl` sme vytvorili kompletnú zlúčenú zostavu kvetináča (`anime_planter_assembly.stl`), pridali živý STL prehliadač a reálny C++ mock test priamo nad Arduino zdrojákom.
-- **Odchýlka:** Fyzický výtlačok a mokrý 24h test zatiaľ nerealizované z dôvodu optimalizácie nákladov na hardvér; plne zastúpené digitálnym dvojčaťom.
+## 🧭 Porovnanie s pôvodným plánom (`Project Summary`)
+- **Splnené nad plán:** Vlastný BSP CSG solver s `Link-Condition` opravou hrán pre vodotesný export, plne funkčný *Planted Showcase* v Three.js, C++ host unit testy nad reálnym `.ino` kódom a samostatná 80 mm mini verzia na rýchlu testovaciu tlač.
+- **Odchýlka:** Finálne osadenie fyzickej elektroniky do mokrej zeminy ostalo odložené v prospech kompletnej digitálnej verifikácie a testovacieho mini výtlačku.
 
 ---
 

@@ -7,24 +7,25 @@ fm_build: "2026-10-05T10:01:14.473473+00:00"
 
 # Poznámka k verzii – voliteľné
 fm_version_comment: ""
-
-
-# 🆔 IDENTITY ---
+---
 
 <!-- SDLC_INSTANCE_ID: ST-004-Kozel -->
 
-# 🎬 Final Presentation — Anime Planter (`PRJ_004`)
+# 🎬 Final Presentation — OtakuPlanter (`PRJ_004`)
 
-## 🔖 Štruktúra obhajoby (10–12 min)
-1. **Úvod a problém (1,5 min):** Zabúdanie polievania izbových sukulento­v, neestetické kvetináče bez spätnej väzby, zlyhávanie odporových senzorov v dôsledku elektrolýzy.
-2. **Riešenie & Architektúra (2,5 min):** Autonómny systém na `Arduino Nano` + kapacitný senzor `v1.2` + `DFPlayer Mini` + `8Ω 0.5W` reproduktor v dvojkomorovom PLA tele s anime figúrkou Grimmjowa #6 (`16,20 €`).
-3. **Digitálna fabrikácia a oprava CAD (2,5 min):** Demonštrácia opravy `116` otvorených hrán pôvodnej hernej geometrie na vodotesné `1.5 mm` steny a bezkolízne osadenie za `Ø 78 mm` pestovateľskú nádobu (`anime_planter_assembly.stl`).
-4. **Firmvér a verifikácia (2,5 min):** Vysvetlenie 16-vzorkového kĺzavého priemeru, hysterézie (`DRY_THRESHOLD = 620`, `WET_THRESHOLD = 450`) a ukážka behu `test_otaku_fsm.cpp` + interaktívneho webového simulátora v `index.html`.
-5. **Zhodnotenie & Lessons Learned (2 min):** Čo fungovalo v 3D/SW návrhu, rozpočet, limity simulácie oproti reálnej zemine a ďalšie možnosti rozšírenia.
+## 🔖 Oficiálna štruktúra obhajoby STHDF (10–12 min + Q&A, 25 % známky)
+1. **Úvod, problém & ciele (1 min):** Pasívne kvetináče, elektrochemická korózia odporových sond a zbytočná závislosť na Wi-Fi/cloude; cieľom je 100 % offline smart kvetináč do 20 €.
+2. **Systémová architektúra & EA model (2 min):** 4 subsystémy (`Arduino Nano ATmega328P`, kapacitný senzor `v1.2`, `DFPlayer Mini` + `8Ω 0.5W` repro, 3D dvojkomorové telo), formálny UML/SysML model `OtakuPlanter.qea` a metodiky `7Ds` / `SDLC`.
+3. **Digitálna fabrikácia & 3D CAD (2,5 min):** Vlastný Python + `trimesh` BSP CSG solver (`Link-Condition` čistenie pre `float32`), kompaktná miska v lone (`Ø 30,4 mm`, vnútro `Ø 24,4 × 18 mm`, 2 mm plné dno), štíhly dutý podstavec (`Ø 90 × 19,5 mm`, zospodu otvorená `Ø 76 × 14 mm` komora + `14 × 7 mm` USB-C výrez + zadný oporný sedák) a mini testovacia verzia `anime_planter_mini_80mm.stl`.
+4. **Firmvér, BOM & Verifikácia (2,5 min):** 6-stavový FSM (`otaku_planter.ino`), 16-vzorkový kĺzavý priemer, hysterézia `450 / 620`, 60 min cooldown, BOM `16,20 €` (Techfun.sk), `7/7` C++ unit testov (`test_otaku_fsm.cpp`), `trimesh` watertight & ray-cast kontrola a interaktívny web `index.html` (*Planted Showcase* + simulátor).
+5. **Doručené KNIFE, individuálny prínos & tímová spolupráca (1,5 min):** Prehľad KNIFE príspevkov `ST004` (kapacitný senzor + DFPlayer) a `ST013` (vodotesný dvojkomorový 3D CAD), rozdelenie rolí a GitHub workflow.
+6. **Porovnanie s plánom, Business Model & Lessons Learned (1,5 min):** Digitálna verifikácia vs. fyzický výtlačok, jednotková ekonomika (`~18,70 €` náklady → `~49 €` kus / `~14 €` DIY balík), riziká a reflexia.
 
-## 🏆 Finálne odkazy na demonštráciu
-- **Live / Web Showcase:** root `index.html` (`#model-3d`, `#konstrukcia`, `#hlas`, `#roadmap`)
-- **Pitch Deck:** `OtakuPlanter_Pitch_Presentation.pptx`
+## 🏆 Finálne artefakty & odkazy
+- **Finálna prezentácia (SK, 10 slajdov / 10–12 min):** `OtakuPlanter_Final_Presentation.pptx` + scenár `OtakuPlanter_Presentation_Script.md`
+- **Finálna prezentácia (EN, 10 slajdov / 10–12 min):** `OtakuPlanter_Final_Presentation_EN.pptx` + scenár `OtakuPlanter_Presentation_Script_EN.md`
+- **Webový showcase (Planted 3D + STL + FSM simulátor):** `index.html`
+- **3D modely (100 % watertight):** `3d_models/anime_planter_assembly.stl` (`116,2 × 113,4 × 154,5 mm`, `56 440` plôch) a `3d_models/anime_planter_mini_80mm.stl` (`60,2 × 58,7 × 80,0 mm`, `55 428` plôch)
 - **Systémový model:** `OtakuPlanter.qea`
 - **Test report:** `projects/sdlc/05-Testing/test-results.md`
 
