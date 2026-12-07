@@ -4,7 +4,7 @@
 **Tím:** Bc. Peter Brandajský (`ST004`: Slidy 1, 2, 3, 4, 6, 8) & Bc. Timotej Strečko (`ST013`: Slidy 5, 7)
 
 ## Čo si otvor v prehliadači pred pripojením na Teams (3 karty)
-1. **Tvoja vyplnená šablóna (`7/7` deliverables):** https://github.com/Kozelko/smvit/tree/main/content/docs/sk/sthdf/ST-004-Kozel/students
+1. **Naša vyplnená šablóna (`7/7` výstupov — Peter / Timotej):** https://github.com/Kozelko/smvit/tree/main/content/docs/sk/sthdf/ST-004-Kozel/students
 2. **Vyplnené 7Ds (`D1–D7`):** https://github.com/Kozelko/smvit/tree/main/content/docs/sk/sthdf/ST-004-Kozel/projects/7ds
 3. **Interaktívny 3D web:** lokálny `index.html` (otvor dvojklikom v Chrome/Edge)
 
@@ -26,7 +26,7 @@
 ---
 
 ## Slide 4 — Vyplnená šablóna STHDF a architektúra (3:25 – 4:40 | Peter ST004)
-> Od začiatku semestra sme pracovali priamo v predpísanej STHDF šablóne na GitHube — máme v nej vyplnených všetkých sedem študentských výstupov od About Me a Project Summary až po Reflexiu, celé 7Ds od D1 po D7 vrátane SWOT analýzy a rizík, dokumentáciu SDLC, formálny model v Enterprise Architecte a dva KNIFE návody. Na záver vám to vieme aj priamo naklikať v prehliadači. Z pohľadu samotnej myšlienky systému — vidíte ju vpravo na schéme — je najdôležitejšie bezpečné rozdelenie na dve zóny. Hore v miske so zeminou je len senzor vlhkosti bez odhalenej medi, aby v pôde nehrdzavel. Cez skrytý vnútorný tunel vedie kábel dole do suchej komory v podstavci, kde je Arduino Nano, malý MP3 modul s reproduktorom a stavová LED dióda napájaná z USB-C. Voda sa tak k elektronike nikdy nedostane.
+> Od začiatku semestra sme pracovali priamo v predpísanej STHDF šablóne na GitHube — za oboch členov tímu máme vyplnených všetkých sedem výstupov od About Me a Project Summary až po Reflexiu, celé 7Ds od D1 po D7 vrátane SWOT analýzy a rizík, dokumentáciu SDLC, formálny model v Enterprise Architecte a dva KNIFE návody. Na záver vám to vieme aj priamo naklikať v prehliadači. Z pohľadu samotnej myšlienky systému — vidíte ju vpravo na schéme — je najdôležitejšie bezpečné rozdelenie na dve zóny. Hore v miske so zeminou je len senzor vlhkosti bez odhalenej medi, aby v pôde nehrdzavel. Cez skrytý vnútorný tunel vedie kábel dole do suchej komory v podstavci, kde je Arduino Nano, malý MP3 modul s reproduktorom a stavová LED dióda napájaná z USB-C. Voda sa tak k elektronike nikdy nedostane.
 
 ---
 
