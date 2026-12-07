@@ -1,100 +1,65 @@
-# Final Defense Script (10–12 Minutes) — OtakuPlanter (`PRJ_004`)
+# OtakuPlanter — Speaking Script for Final Presentation (STHDF / SMVIT)
 
-**Official STHDF / SMVIT Format:** **10–12 minutes** (+ Q&A, 25% of course grade per `https://sthdf-2026.systemthinking.sk/`)  
-**Slides:** [`OtakuPlanter_Final_Presentation_EN.pptx`](./OtakuPlanter_Final_Presentation_EN.pptx) (10 slides + embedded speaker notes)  
-**Team:** Bc. Peter Brandajský (`ST004`) & Bc. Timotej Strečko (`ST013`)
-
----
-
-## Slide 1 — Introduction (0:00 – 0:45 | Peter `ST004`)
-> "Hello everyone, my name is Peter Brandajský, and together with Timotej Strečko we are presenting **OtakuPlanter** — our semester project for System Thinking in IT and Digital Fabrication.  
-> We combined 3D digital fabrication, **€16.20** of embedded hardware, and formal systems modeling into a 100% autonomous Grimmjow smart planter that works without Wi-Fi, cloud servers, or mobile apps and speaks directly when the plant needs water."
+**Target duration:** 10 – 11 minutes (official 10 – 12 min slot + 3 – 5 min Q&A)  
+**Team:** Bc. Peter Brandajský (`ST004`) & Bc. Timotej Strečko (`ST013`)  
+**Deck:** `OtakuPlanter_Final_Presentation_EN.pptx` (10 slides — speaker notes are synced 1:1 with this script)
 
 ---
 
-## Slide 2 — Problem, Motivation & Goals (0:45 – 1:45 | Peter `ST004`)
-> "Our project addresses three practical pain points:  
-> 1. Standard planters are passive — students often realize soil is bone dry only after leaves wilt.  
-> 2. Cheap resistive soil probes pass DC current through wet dirt and corrode within weeks due to copper electrolysis.  
-> 3. Commercial smart pots introduce unnecessary Wi-Fi, cloud, and phone-notification friction for a single desk plant.  
->
-> So our Project Summary targeted three clear goals: 100% local autonomy on 5 V USB, a BOM under €20 from a local supplier, and watertight 3D mechanical separation of soil and electronics."
+## Slide 1 — Introduction (0:00 – 0:50 | Peter `ST004`)
+> Hello everyone, my name is Peter Brandajský, and together with my teammate Timotej Strečko, I am pleased to present our semester project OtakuPlanter for Systems Thinking in IT and Digital Fabrication. Our objective was to unite the three pillars of this course: formal systems modeling, low-cost embedded hardware design, and practical 3D digital fabrication. The result is a desktop smart planter shaped as an anime figure of Grimmjow that operates 100 percent locally—zero Wi-Fi, zero cloud servers, and zero mobile apps. You simply plug in standard 5-volt USB power, and when the soil dries out, the planter speaks up using its own voice. Today we will walk through our architecture, firmware, and automated verification, and we also brought our physical 80-millimeter 3D-printed prototype right here on the desk to inspect live. On the right you can see a real screenshot from our interactive Three.js web showcase visualizing the planter with soil, a succulent, and the capacitive sensor probe.
 
 ---
 
-## Slide 3 — System Architecture & Modeling (1:45 – 3:00 | Peter `ST004`)
-> "From a systems-thinking perspective, we decomposed the device into four subsystems:  
-> - capacitive moisture sensing (`v1.2`) on pin `A0`,  
-> - **Arduino Nano** (`ATmega328P`) running the finite state machine,  
-> - **DFPlayer Mini** audio playback over SoftwareSerial (`D10/D11 + 1 kΩ`) with an 8Ω speaker and `D6` PWM eye LED,  
-> - and a 3D-printed dual-chamber housing.  
->
-> Before implementation, we modeled the system formally in **Enterprise Architect** (`OtakuPlanter.qea` — Use Case, Component, and State Machine diagrams) and documented the full lifecycle across **7Ds (`D1–D7`)**, the **SDLC V-model**, and **KNIFE**."
+## Slide 2 — Problem, Motivation & Goals (0:50 – 1:55 | Peter `ST004`)
+> When defining our Project Summary, we started from three very practical everyday problems. First is simple human forgetfulness: a standard desk planter is completely passive, so while focused on coding or studying, we only notice dry soil once the plant is already wilting. Second is a classic hardware pitfall in DIY Arduino planters: cheap resistive moisture probes drive direct current through wet soil between exposed copper traces. Within a few weeks, electrolysis corrodes the copper and ruins both the probe and measurement accuracy. Third, commercial smart pots push unnecessary friction—requiring Wi-Fi pairing, cloud accounts, and push notifications that people quickly tune out. That led directly to our three clear engineering goals: 100 percent offline plug-and-play autonomy over 5-volt USB, a complete electronics bill of materials under 20 euros sourced locally without custom PCB manufacturing, and a watertight 3D-printed housing that safely isolates wet soil from electronics.
 
 ---
 
-## Slide 4 — Digital Fabrication & 3D CAD (3:00 – 4:30 | Timotej `ST013`)
-> "Our toughest engineering challenge was the 3D geometry. The raw low-poly game mesh wasn't watertight, lacked a planter cavity, and stood on only three bottom vertices while the rear pelvis floated in mid-air.  
->
-> Instead of manual mesh patching, we wrote a custom **Python + trimesh BSP CSG solver** with *Link-Condition* short-edge collapse for clean `float32` STL export. It carved a compact **Ø 30.4 mm soil cup** right into the figure's lap (`Ø 24.4 × 18 mm` inner, solid `2 mm` floor) plus a concealed **Ø 8.4 mm wire tunnel**.  
->
-> Underneath, we added a slim **Ø 90 × 19.5 mm plinth** serving as a bottom-open **Ø 76 × 14 mm dry electronics bay** with a `14 × 7 mm` rear USB-C notch and a tapered rear seat bolster under the pelvis. Alongside the full 155 mm model (`56,440` faces), we physically 3D-printed the **80 mm miniature** (~23 g PLA) twice—the first print caught minor defects which we fixed for the clean second print that we have right here to show live."
+## Slide 3 — System Architecture & Modeling (1:55 – 3:10 | Peter `ST004`)
+> Applying systems thinking, we decomposed OtakuPlanter into four distinct subsystems shown in the block diagram on the right. At the top, inside the wet lap cup, sits the sensing subsystem using a Capacitive Soil Moisture Sensor v1.2. Because its traces are sealed beneath solder mask, there is zero exposed copper corrosion; its three wires route downward through a concealed 8.4-millimeter internal conduit. Below the solid 2-millimeter floor sits the dry electronics bay inside the plinth. At its center is the control subsystem on an Arduino Nano, powered by an external 5-volt USB-C port through a rear notch, running a 16-sample circular filter and a 6-state finite state machine. For feedback, it drives a DFPlayer Mini audio module with microSD storage and a compact speaker alongside a PWM-driven status LED. Following STHDF methodology, we modeled the full architecture upfront in Enterprise Architect—stored in OtakuPlanter.qea—and linked it to our 7Ds framework, SDLC V-model artifacts, and two reusable KNIFE guides inside GitHub as a single source of truth.
 
 ---
 
-## Slide 5 — Hardware, Pinout & BOM (4:30 – 5:30 | Peter `ST004`)
-> "The full electronics BOM from Techfun.sk totals **€16.20 incl. VAT**: Arduino Nano clone (€5.45), DFPlayer Mini (€2.75), capacitive sensor v1.2 (€1.50), 8Ω 0.5W speaker (€0.60), jumper wires, mini breadboard, and resistor kit.  
->
-> No custom PCB is required. One critical wiring detail is the **1 kΩ series resistor** between Arduino `D11` and DFPlayer `RX`, protecting the 3.3 V UART input and eliminating speaker crackle.  
->
-> To be transparent on packaging: all modules fit horizontally inside the `Ø 76 mm` cavity, while the `14 mm` height assumes flat soldered leads—if assembled solderlessly with a breadboard and vertical Duponts, the base height simply extends to `32 mm`."
+## Slide 4 — Digital Fabrication, 3D CAD & Physical Print (3:10 – 4:40 | Timotej `ST013`)
+> The toughest engineering challenge of the project was 3D geometry preparation, which I owned. Our raw low-poly game mesh of Grimmjow was completely unprintable out of the box: it contained open boundary edges, non-manifold artifacts, no planter cavity, and it touched the build plate at only three bottom vertices while the rear pelvis floated in mid-air. Rather than patching faces manually in a mesh editor, we built a custom Python pipeline on top of trimesh using a binary BSP CSG solver and Link-Condition short-edge collapse so that binary float32 STL serialization never introduces microscopic holes. The technical cross-section on the right shows the internal layout: a 30.4-millimeter lap cup with a solid 2-millimeter watertight floor, connected via a hidden 8.4-millimeter conduit down into a slim plinth housing a bottom-open 76 by 14 millimeter dry bay and a rear USB-C notch. We also sculpted a rear seat bolster under the pelvis to eliminate unsupported overhangs. Alongside the full 155-millimeter build, we prepared an 80-millimeter miniature and printed it twice. The first print caught minor print issues which we corrected, and the second print came out cleanly—we brought that exact physical print here today to pass around.
 
 ---
 
-## Slide 6 — Firmware & Finite State Machine (5:30 – 6:45 | Peter `ST004`)
-> "The firmware (`otaku_planter.ino`) runs a **6-state FSM**: `INIT → STANDBY → MEASURE → ALERT_THIRSTY → WAIT_WATER → WATERED_HAPPY`.  
->
-> A **16-sample circular moving average** filters ADC noise on `A0`. Since capacitive v1.2 sensors output higher ADC values when dry (~760 dry air, ~310 water), crossing `DRY_THRESHOLD = 620` triggers `/mp3/0001.mp3`, while watering below `WET_THRESHOLD = 450` plays `/mp3/0002.mp3`.  
->
-> This 170-count **hysteresis deadband** eliminates threshold chatter, a **60-minute cooldown** prevents alert spam, and a graceful fallback keeps LED/Serial operation alive even if DFPlayer is disconnected."
+## Slide 5 — Hardware, Wiring Schematic & BOM (4:40 – 5:45 | Peter `ST004`)
+> Now let's review the electronics design and unit cost. On the left is our complete bill of materials priced directly from the local Slovak supplier Techfun.sk including VAT. The total comes to 16 euros and 20 cents: an Arduino Nano clone at 5.45, DFPlayer Mini at 2.75, capacitive moisture sensor at 1.50, a compact 40-millimeter speaker at 60 cents, jumper wires, mini breadboard, and a resistor kit. On the right is the complete wiring schematic. The capacitive sensor sends its analog voltage directly to pin A0 while sharing the 5-volt rail. The eye status LED connects to PWM pin D6 through a 220-ohm current-limiting resistor. The most critical electrical detail is the 1-kiloohm series resistor between Arduino TX pin D11 and DFPlayer RX. Because Arduino operates at 5-volt logic while DFPlayer expects 3.3 volts on its UART input, omitting this resistor causes audible hum and crackle in the speaker. To be fully transparent on mechanical packaging: the 76-millimeter footprint fits all boards horizontally, while the slim 14-millimeter bay height assumes flat soldered leads—if assembled solderlessly with a breadboard and vertical Dupont headers, raising the plinth height to 32 millimeters in our CAD script resolves it immediately.
 
 ---
 
-## Slide 7 — Verification, Testing & Digital Twin (6:45 – 8:00 | Peter `ST004`)
-> "We verified the design across three independent layers:  
-> 1. **C++17 host unit tests (`test_otaku_fsm.cpp`):** compiled the actual `.ino` source under mock Arduino headers — **7 out of 7 checks passed** with zero warnings (calibration, dry trigger, 520 hysteresis, 60-min cooldown, and watered recovery).  
-> 2. **Automated STL geometry checks:** every exported binary STL reloads from disk in `trimesh` with `is_watertight == True` and `0` ray-cast intersections inside both dry and soil cavities.  
-> 3. **Web digital twin (`index.html`):** an interactive Three.js showcase featuring our *Planted Showcase* (soil, succulent, flower & sensor probe), Z-axis section cut, SVG wiring diagram, and live ADC/FSM simulator."
+## Slide 6 — Firmware & Finite State Machine (5:45 – 6:55 | Peter `ST004`)
+> We implemented the firmware in otaku_planter.ino as a deterministic 6-state finite state machine, illustrated across the top of the slide. On power-up, INIT configures all peripherals and plays the boot clip 0003.mp3. The controller then loops through STANDBY and triggers MEASURE every two seconds. Because raw 10-bit ADC readings fluctuate, a single sample is unreliable—instead we maintain a 16-sample circular moving average. Note also the inverted curve of capacitive v1.2 sensors: dry air reads high around 760, whereas submerged water drops near 310. Once the smoothed average crosses 620, the FSM enters ALERT, plays the thirsty voice clip 0001.mp3, and pulses the eye LED. To avoid annoying reminders every two seconds, it transitions immediately to WAIT with a 60-minute cooldown timer. Stability comes from the 170-count hysteresis deadband between 450 and 620, preventing rapid toggling near the threshold. As soon as you water the plant and the reading drops below 450, the planter responds immediately with 0002.mp3 and relaxes the LED. If the DFPlayer module is absent, the firmware degrades gracefully to LED and Serial output without hanging.
 
 ---
 
-## Slide 8 — Individual Contribution, Teamwork & KNIFEs (8:00 – 9:15 | Timotej `ST013`)
-> "Addressing the official STHDF grading criteria, we split ownership clearly:  
-> - **Peter (`ST004`)** led electronics/firmware, the 7/7 C++ unit tests, the Enterprise Architect model, and the Three.js web twin.  
-> - **I (`ST013`)** led 3D CAD mesh repair, the dual-chamber mechanical layout, watertight FDM print guidelines, the 80 mm mini STL, and 7Ds/SWOT analyses.  
->
-> We collaborated via GitHub (`Kozelko/smvit`) and co-engineered all mechanical-to-electrical clearances. We also published two reusable **KNIFE** contributions: Peter's guide on capacitive moisture sensing + noise-free DFPlayer UART, and my guide on designing and 3D-printing watertight dual-chamber IoT enclosures."
+## Slide 7 — Verification, Testing & Digital Twin (6:55 – 8:05 | Peter `ST004`)
+> Since we did not physically order and solder the electronic components this semester, we invested heavily in rigorous software, geometric, and physical print verification—summarized in the QA matrix on the right. First, we built a C++17 host unit test suite in test_otaku_fsm.cpp that compiles the real production otaku_planter.ino file against mock Arduino headers, simulating both elapsed time and analog sensor readings. As shown in rows T1 through T7, all seven tests pass with zero compiler warnings: covering inverted calibration, dry-threshold triggering above 620, hysteresis stability at 520, the 60-minute reminder cooldown, instant watered recovery below 450, moving-average smoothing, and graceful fallback without DFPlayer. Second, every binary STL is reloaded from disk in trimesh to verify that every single edge is shared by exactly two consistently oriented triangles—confirming 100 percent watertight geometry with zero cavity collisions—and validated physically by our clean second 80-millimeter print. Third, our interactive Three.js web twin in index.html provides real-time wall slicing and interactive FSM simulation.
 
 ---
 
-## Slide 9 — Plan vs. Reality, Business Model & Lessons Learned (9:15 – 10:30 | Timotej `ST013`)
-> "Compared to our initial plan, we delivered beyond scope on automated BSP CSG repair, C++ host testing, the web *Planted Showcase*, and the 80 mm mini print STL, while deferring wet-soil hardware soldering in favor of complete digital verification.  
->
-> On the **business model**: unit COGS is **~€18.70** (`€16.20` electronics + `~€2.50` PLA), supporting two clear offers—a **ready-to-use collectible unit at ~€49** (55–60% gross margin) or a **digital DIY kit** (STLs + firmware + voice pack) at **~€14** with zero ongoing cloud costs.  
->
-> Key lessons learned: raw game meshes require strict topological repair and `float32` validation before slicing, and scaling 160–180% in the slicer unlocks full-size succulents and 45 mm probes. Future upgrades include a 32 mm breadboard-ready plinth and Li-Ion deep-sleep battery power."
+## Slide 8 — Individual Contribution, Teamwork & KNIFEs (8:05 – 9:15 | Timotej `ST013`)
+> Directly aligned with STHDF grading criteria, we divided ownership cleanly so each teammate led a complete engineering discipline while continuously syncing on shared interfaces. Peter owned the electrical and software stack: hardware BOM and schematic, the Arduino C++ state machine, the 7-of-7 mock unit tests, the formal Enterprise Architect model, and the interactive Three.js web twin. I owned digital fabrication and project documentation: topological repair of the Grimmjow mesh, mechanical separation of the wet and dry zones, watertight FDM print profiles, both physical 80-millimeter print iterations, and our 7Ds and SWOT analyses. All work was versioned together on GitHub, where we iterated closely on electro-mechanical tolerances such as conduit diameter and bottom bay access. We also published two reusable KNIFE knowledge contributions for future course cohorts: Peter's engineering guide on combining capacitive moisture sensing with noise-free DFPlayer UART, and my guide on designing and 3D-printing watertight dual-chamber IoT enclosures.
 
 ---
 
-## Slide 10 — Conclusion & Q&A (10:30 – 11:00 | Peter `ST004`)
-> "In summary: for **€16.20** in hardware, we engineered and verified a 100% offline smart planter with watertight full and 80 mm mini STLs, `7/7` passing C++ tests, a formal Enterprise Architect model, and two published KNIFE guides.  
-> Thank you for your attention—we are happy to answer any questions."
+## Slide 9 — Plan vs. Reality, Business Model & Lessons Learned (9:15 – 10:25 | Timotej `ST013`)
+> Comparing our final outcomes against our initial semester plan, we went well beyond scope on tooling and digital verification—building an automated BSP CSG repair pipeline, host C++ unit tests, an interactive 3D web showcase, and two physical iterations of our 80-millimeter miniature print. At the same time, we transparently note what remained deferred: purchasing and soldering the physical electronics into a full-size build for a 24-hour wet-soil bench test, which we mitigated through host testing and digital simulation. Looking at unit economics, direct manufacturing cost is roughly 18 euros and 70 cents—16.20 for electronics plus around 2.50 in PLA filament. Because the design is completely offline with zero cloud overhead, it supports two viable business paths: an assembled collectible retail product around 49 euros at over 55 percent gross margin, or a digital DIY bundle with STLs and firmware around 14 euros. Our biggest takeaway was the value of fast, low-cost iterative test prints—catching defects on a 23-gram miniature saved hours before full-scale printing. Next steps include scaling 160 to 180 percent for store succulents and adding Li-Ion deep-sleep battery power.
+
+---
+
+## Slide 10 — Conclusion & Q&A (10:25 – 11:00 | Peter `ST004`)
+> To wrap up with our headline results: for 16 euros and 20 cents in electronics BOM, we engineered, modeled, and verified a 100 percent offline smart planter featuring watertight STLs, two physical iterations of our 80-millimeter 3D print, 7 out of 7 passing C++ host unit tests, a formal Enterprise Architect model, and two published KNIFE guides. All source code, STL models, documentation, and the live web showcase are available in our GitHub repository. Thank you for your attention—we are happy to take your questions and pass around our physical 3D-printed figure.
 
 ---
 
 ## Quick Q&A Cheat Sheet
 1. **Why capacitive instead of resistive?** Resistive probes suffer copper electrolysis and corrode fast; capacitive sensing is isolated and measures soil permittivity.
 2. **Why Arduino Nano instead of ESP32?** We aimed for 100% offline plug-and-play operation with simple 5 V logic and low cost (€5.45).
-3. **How do you access and fit the electronics?** Through the bottom-open `Ø 76 × 14 mm` plinth bay with a rear USB-C notch and `Ø 7.6 mm` wire conduit. Footprint fits all modules; 14 mm height uses flat soldered leads (raise to 32 mm for breadboard + vertical Duponts).
+3. **How do you access and fit the electronics?** Through the bottom-open `Ø 76 × 14 mm` plinth bay with a rear USB-C notch and `Ø 8.4 mm` wire conduit. Footprint fits all modules; 14 mm height uses flat soldered leads (raise to 32 mm for breadboard + vertical Duponts).
 4. **Can a real plant fit in the lap cup?** At 1:1 scale (`Ø 24.4 × 18 mm`), moss, air plants, or a mini succulent cutting fit; scaling 160–180% in the slicer accommodates standard store succulents and full 45 mm probes.
 5. **Why 450–620 hysteresis and a 1 kΩ resistor?** Hysteresis prevents rapid toggling from ADC noise; the 1 kΩ series resistor protects DFPlayer's 3.3 V RX pin and eliminates speaker noise.
+6. **What does the STL watertight check (`trimesh`) verify?** Every mesh edge must be shared by exactly 2 triangles with consistent outward normals — guaranteeing zero holes or non-manifold artifacts so slicers reliably separate inside from outside.
